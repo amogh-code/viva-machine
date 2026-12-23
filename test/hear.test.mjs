@@ -47,3 +47,7 @@ test('Punjabi: a low tone on the first letter is still the same word', () => {
   assert.ok(matches('ਘੱਟ', 'ਕੱਟ') > 0.8);
   assert.ok(matches('ਘਟੇਗਾ', 'ਕਟੇਗਾ') > 0.8);
 });
+
+test('saying the cause again is not a reason', () => {
+  assert.equal(read('hi', 'drying', { type: 'why', link: 4, path: ['dry', 'cool'] }, 'कपड़े जल्दी सूखेंगे').kind, 'unclear');
+});

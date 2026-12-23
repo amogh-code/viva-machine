@@ -28,7 +28,7 @@ There is no language model in it, and nothing is sent to a server.
 
 ```
 node tools/build-content.mjs     # content/*.txt -> data/*.json, stops if any phrase is missing
-node --test test/*.test.mjs      # 21 tests
+node --test test/*.test.mjs      # 23 tests
 node tools/simulate.mjs 40       # question choice against random questions
 ```
 
@@ -37,7 +37,7 @@ node tools/simulate.mjs 40       # question choice against random questions
 | Every single wrong belief, on every cord of every machine, held by an otherwise perfect student | all found and mended |
 | Cords known after 10 questions, made-up students with 10% slips | 90.5% (random questions 81.8%, straight down the list 86.7%) |
 | Wrong ideas found in 240 whole exams with made-up students | 99.7%, with 10.7% of sound ideas also questioned |
-| 102 everyday answers written for the test, in 11 languages | 89 read correctly at first, all after fixing the 13 misses |
+| The first 102 everyday answers written for the test, in 11 languages | 89 read correctly at first, all after fixing the 13 misses |
 | Standard answers spoken by a computer voice, heard and then understood, 11 languages | 724 of 737 (Punjabi is weakest, 58 of 67) |
 | Listener on 10 real recordings per language ([FLEURS](https://huggingface.co/datasets/google/fleurs)) | 6 to 16% of letters wrong |
 

@@ -193,7 +193,7 @@ export class Ear {
     const { say, why } = this.#halves(ws);
     if (act.type === 'why') {
       // saying the answer again is not a reason
-      const to = this.m.links[act.link]?.to, stale = to ? ['q', '+', '-'].flatMap((x) => words(this.t[`${to}.${x}`])) : [];
+      const l = this.m.links[act.link], stale = l ? [`${l.to}.q`, `${l.to}.+`, `${l.to}.-`, `${l.from}.+`, `${l.from}.-`].flatMap((k) => words(this.t[k] ?? '')) : [];
       const fresh = (why.length ? why : ws).filter((w) => !stale.some((o) => matches(o, w) > 0.9));
       const r = this.reason(fresh, act.choices);
       return r ? { kind: 'answer', value: r.id, trust: r.trust } : { kind: 'unclear' };
