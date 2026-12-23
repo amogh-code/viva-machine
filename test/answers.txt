@@ -1,0 +1,105 @@
+en | drying | wind>dry | + | quicker, the wind takes the moisture away
+en | drying | damp>dry | - | they won't dry quickly at all
+en | drying | damp>dry | - | it takes more time
+en | drying | sun>dry | 0 | I think there is no difference, nothing changes
+en | boat | salt>sink | - | the boat floats higher
+en | boat | load>dens>sink | + | it sinks deeper because it is heavier
+en | swing | child>time | 0 | same time for both
+en | sitar | tight>shake>pitch | + | it becomes higher
+en | bulb | wire>res | + | resistance increases as the electrons travel a long way
+en | cooker | boil>time | - | dal cooks faster in hotter water
+en | drying | why sun>dry | sun>dry | the particles move faster when they are hot and escape
+en | swing | why x1 | x1 | because heavy things fall down faster
+hi | drying | wind>dry | + | जल्दी सूखेंगे क्योंकि हवा नमी उड़ा ले जाती है
+hi | drying | wind>dry | + | तेज़ हवा से कपड़े फटाफट सूख जाएंगे
+hi | drying | damp>dry | - | नमी ज़्यादा है तो जल्दी नहीं सूखेंगे
+hi | drying | damp>dry | - | ज़्यादा टाइम लगेगा
+hi | drying | damp>dry | - | kapde der se sukhenge
+hi | drying | sun>dry | 0 | कुछ भी फर्क नहीं होगा
+hi | boat | salt>sink | - | नाव ऊपर तैरेगी
+hi | boat | load>dens>sink | + | वो और डूब जाएगी
+hi | sitar | thick>shake>pitch | - | आवाज़ भारी हो जाएगी
+hi | bulb | cells>cur>glow | + | बल्ब तेज़ जलेगा
+hi | cooker | boil>time | - | दाल जल्दी पकेगी
+hi | swing | why grav>time | grav>time | वह तेज़ी से नीचे खिंचता है
+hi | swing | child>time | null | पता नहीं
+bn | drying | wind>dry | + | তাড়াতাড়ি শুকিয়ে যাবে কারণ বাতাস জলটা উড়িয়ে নেয়
+bn | drying | damp>dry | - | শুকাতে বেশি সময় লাগবে
+bn | drying | damp>dry | - | তাড়াতাড়ি শুকাবে না
+bn | drying | sun>dry | 0 | কোনও পার্থক্য হবে না
+bn | boat | load>dens>sink | + | আরও ডুবে যাবে
+bn | boat | salt>sink | - | কম ডুববে, ভেসে থাকবে
+bn | swing | rope>time | + | সময় বেশি লাগবে
+bn | cooker | boil>time | - | ডাল তাড়াতাড়ি সেদ্ধ হবে
+bn | bulb | cur>glow | + | আলো বেড়ে যাবে
+bn | sitar | tight>shake>pitch | + | সুর চড়ে যাবে
+mr | drying | wind>dry | + | कपडे लवकर वाळतील कारण वारा ओलावा नेतो
+mr | drying | damp>dry | - | वाळायला जास्त वेळ लागेल
+mr | drying | damp>dry | - | लवकर वाळणार नाहीत
+mr | drying | sun>dry | 0 | काहीच फरक पडत नाही
+mr | boat | load>dens>sink | + | होडी जास्त बुडेल
+mr | swing | rope>time | + | जास्त वेळ लागेल
+mr | cooker | boil>time | - | डाळ पटकन शिजेल
+mr | bulb | wire>res>cur>glow | - | बल्ब कमी उजेड देईल
+mr | sitar | len>shake>pitch | - | सूर खाली जाईल
+gu | drying | wind>dry | + | જલદી સુકાઈ જશે કારણ કે પવન ભેજ લઈ જાય છે
+gu | drying | damp>dry | - | સુકાતાં વધારે સમય લાગશે
+gu | drying | damp>dry | - | જલદી નહીં સુકાય
+gu | drying | sun>dry | 0 | કંઈ ફરક નહીં પડે
+gu | boat | load>dens>sink | + | હોડી વધારે ડૂબશે
+gu | cooker | boil>time | - | દાળ ઝડપથી રંધાઈ જશે
+gu | bulb | cur>glow | + | બલ્બ વધારે પ્રકાશ આપશે
+gu | swing | rope>time | + | વધારે વાર લાગશે
+pa | drying | wind>dry | + | ਕੱਪੜੇ ਛੇਤੀ ਸੁੱਕ ਜਾਣਗੇ ਕਿਉਂਕਿ ਹਵਾ ਨਮੀ ਲੈ ਜਾਂਦੀ ਹੈ
+pa | drying | damp>dry | - | ਸੁੱਕਣ ਨੂੰ ਵੱਧ ਸਮਾਂ ਲੱਗੇਗਾ
+pa | drying | damp>dry | - | ਜਲਦੀ ਨਹੀਂ ਸੁੱਕਣਗੇ
+pa | drying | sun>dry | 0 | ਕੋਈ ਫਰਕ ਨਹੀਂ ਪੈਂਦਾ
+pa | boat | load>dens>sink | + | ਕਿਸ਼ਤੀ ਹੋਰ ਡੁੱਬ ਜਾਵੇਗੀ
+pa | cooker | boil>time | - | ਦਾਲ ਛੇਤੀ ਪੱਕ ਜਾਵੇਗੀ
+pa | swing | rope>time | + | ਜ਼ਿਆਦਾ ਸਮਾਂ ਲੱਗੇਗਾ
+or | drying | wind>dry | + | ଜଲଦି ଶୁଖିଯିବ କାରଣ ପବନ ଓଦା ନେଇଯାଏ
+or | drying | damp>dry | - | ଶୁଖିବାକୁ ବେଶି ସମୟ ଲାଗିବ
+or | drying | damp>dry | - | ଶୀଘ୍ର ଶୁଖିବ ନାହିଁ
+or | drying | sun>dry | 0 | କିଛି ଫରକ ନାହିଁ
+or | boat | load>dens>sink | + | ଡଙ୍ଗା ବେଶି ବୁଡ଼ିବ
+or | cooker | boil>time | - | ଡାଲି ଚଞ୍ଚଳ ସିଝିଯିବ
+or | swing | rope>time | + | ବେଶି ସମୟ ନେବ
+ta | drying | wind>dry | + | சீக்கிரம் காய்ந்துவிடும் ஏனென்றால் காற்று ஈரத்தை எடுத்துச் செல்லும்
+ta | drying | damp>dry | - | காய அதிக நேரம் ஆகும்
+ta | drying | damp>dry | - | சீக்கிரம் காயாது
+ta | drying | sun>dry | 0 | எந்த வித்தியாசமும் இல்லை
+ta | drying | wind>dry | + | காற்று வேகமாக அடித்தால் துணி சீக்கிரமா காயும்
+ta | boat | load>dens>sink | + | படகு அதிகமாக மூழ்கும்
+ta | swing | rope>time | + | நிறைய நேரம் எடுக்கும்
+ta | cooker | boil>time | - | பருப்பு வேகமா வெந்துவிடும்
+ta | bulb | cur>glow | + | விளக்கு பிரகாசமா எரியும்
+ta | sitar | tight>shake>pitch | + | சுருதி உயரும்
+te | drying | wind>dry | + | త్వరగా ఆరిపోతాయి ఎందుకంటే గాలి తేమను తీసుకుపోతుంది
+te | drying | damp>dry | - | ఆరడానికి ఎక్కువ సమయం పడుతుంది
+te | drying | damp>dry | - | త్వరగా ఆరవు
+te | drying | sun>dry | 0 | ఏమీ తేడా ఉండదు
+te | boat | load>dens>sink | + | పడవ ఇంకా ఎక్కువ మునుగుతుంది
+te | swing | rope>time | + | ఎక్కువ సేపు పడుతుంది
+te | cooker | boil>time | - | పప్పు తొందరగా ఉడికిపోతుంది
+te | bulb | cur>glow | + | బల్బు బాగా వెలుగుతుంది
+te | sitar | tight>shake>pitch | + | శ్రుతి పెరుగుతుంది
+kn | drying | wind>dry | + | ಬೇಗ ಒಣಗುತ್ತೆ ಯಾಕೆಂದರೆ ಗಾಳಿ ತೇವ ತೆಗೆದುಕೊಂಡು ಹೋಗುತ್ತೆ
+kn | drying | damp>dry | - | ಒಣಗೋಕೆ ಜಾಸ್ತಿ ಸಮಯ ಬೇಕು
+kn | drying | damp>dry | - | ಬೇಗ ಒಣಗಲ್ಲ
+kn | drying | damp>dry | - | ಬೇಗ ಒಣಗುವುದಿಲ್ಲ
+kn | drying | sun>dry | 0 | ಏನೂ ವ್ಯತ್ಯಾಸ ಆಗಲ್ಲ
+kn | boat | load>dens>sink | + | ದೋಣಿ ಇನ್ನೂ ಜಾಸ್ತಿ ಮುಳುಗುತ್ತೆ
+kn | swing | rope>time | + | ಜಾಸ್ತಿ ಹೊತ್ತು ಬೇಕು
+kn | cooker | boil>time | - | ಬೇಳೆ ಬೇಗ ಬೇಯುತ್ತೆ
+kn | bulb | cur>glow | + | ಬಲ್ಬ್ ಜಾಸ್ತಿ ಬೆಳಗುತ್ತೆ
+ml | drying | wind>dry | + | പെട്ടെന്ന് ഉണങ്ങും കാരണം കാറ്റ് ഈർപ്പം കൊണ്ടുപോകും
+ml | drying | damp>dry | - | ഉണങ്ങാൻ കൂടുതൽ സമയമെടുക്കും
+ml | drying | damp>dry | - | വേഗം ഉണങ്ങില്ല
+ml | drying | sun>dry | 0 | ഒരു വ്യത്യാസവുമില്ല
+ml | boat | load>dens>sink | + | വഞ്ചി കൂടുതൽ മുങ്ങും
+ml | swing | rope>time | + | കൂടുതൽ നേരം എടുക്കും
+ml | cooker | boil>time | - | പരിപ്പ് പെട്ടെന്ന് വേകും
+ml | bulb | cur>glow | + | ബൾബ് നന്നായി തെളിയും
+hi | bulb | cells>cur | + | current ज़्यादा बहेगा
+kn | bulb | res>cur | - | current ಕಡಿಮೆ ಆಗುತ್ತೆ
+te | cooker | hill>press | - | pressure తగ్గుతుంది
