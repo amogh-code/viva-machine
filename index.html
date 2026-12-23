@@ -3,75 +3,84 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Viva Machine</title>
-<meta name="description" content="A spoken exam in ten Indian languages that keeps asking why, and builds what you believe as a machine of wooden wheels you can turn.">
+<script>if(/[?&](m|go)=/.test(location.search)||location.hash)location.replace('play.html'+location.search+location.hash)</script>
+<title>Viva Machine: an exam that keeps asking why</title>
+<meta name="description" content="A viva is an exam out loud. Explain how a thing works in one of eleven languages, and watch your own idea run as a wooden machine.">
 <meta name="theme-color" content="#2f54bd">
 <meta property="og:title" content="Viva Machine">
-<meta property="og:description" content="Turn the sun. Then explain why the shirt dried. A wooden doll will build your answer as a machine and run it.">
+<meta property="og:description" content="A viva is an exam out loud. You explain how a thing works. She keeps asking why.">
 <meta property="og:image" content="https://amogh-code.github.io/viva-machine/pictures/machine.jpg">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Ccircle cx='24' cy='24' r='22' fill='%23c5162e'/%3E%3Ccircle cx='24' cy='24' r='18' fill='none' stroke='%23f6bd12' stroke-width='3'/%3E%3Ccircle cx='24' cy='24' r='11' fill='%23fff4d6'/%3E%3Ccircle cx='24' cy='5' r='4' fill='%23fff4d6'/%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="start.css">
+<link rel="modulepreload" href="src/start.js"><link rel="modulepreload" href="src/words.js"><link rel="modulepreload" href="src/scenes.js"><link rel="modulepreload" href="src/doll.js">
 </head>
-<body>
+<body class="start">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs id="defs"></defs></svg>
 <main>
-  <section id="play" aria-label="The machine">
+  <header id="hero">
     <div id="langs" role="radiogroup" aria-label="Language"></div>
-    <div id="talk"><h1 id="say" aria-live="polite">Turn the sun.</h1></div>
-    <div id="stage">
-      <canvas id="door" aria-hidden="true"></canvas>
-      <svg id="board" role="group" aria-label="Wheels and cords"></svg>
-      <p id="left" aria-live="polite"><b></b><span></span></p>
+    <div class="words">
+      <p class="name">Viva Machine</p>
+      <h1 data-k="lead">A viva is an exam out loud.</h1>
+      <p class="sub" data-k="sub">You explain how a thing works. She keeps asking why.</p>
     </div>
-    <div id="hands">
-      <div id="chips"></div>
-      <div id="speak" hidden>
-        <button id="mic" data-touch><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a3.500 3.500 0 0 0-3.500 3.500v5a3.500 3.500 0 0 0 7 0v-5A3.500 3.500 0 0 0 12 3zM5.500 11a6.500 6.500 0 0 0 13 0M12 17.500V21M8.500 21h7" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/></svg><span></span></button>
-        <form id="type"><input id="words" autocomplete="off" enterkeyhint="send"></form>
+    <ol class="wins" id="wins">
+      <li><button type="button"><svg viewBox="-30 -20 376 432" aria-hidden="true"></svg><b data-k="s1">Turn a wheel</b></button></li>
+      <li><button type="button"><svg viewBox="-30 -20 376 432" aria-hidden="true"></svg><b data-k="s2">Say why</b></button></li>
+      <li><button type="button"><svg viewBox="-30 -20 376 432" aria-hidden="true"></svg><b data-k="s3">See your idea run</b></button></li>
+    </ol>
+    <div class="her">
+      <div class="take"><small data-k="take.k">Our take</small><p data-k="take">Most exams cross out a wrong idea. This one builds it and switches it on.</p></div>
+      <div class="door"><canvas id="curtain" aria-hidden="true"></canvas><svg id="doll" viewBox="0 0 420 600" aria-hidden="true"></svg></div>
+    </div>
+    <div class="begin">
+      <p class="leave"><small data-k="get.k">You leave with</small> <span data-k="get">A machine built from your own answers.</span></p>
+      <div class="row"><a class="chip main go" id="go" href="play.html" data-touch data-k="start">Start</a><span class="orkey"><span data-k="enter">or press</span> <kbd>Enter</kbd></span></div>
+      <p class="skip"><a id="skip" href="play.html?go=exam" data-k="skip">Skip to the questions</a></p>
+    </div>
+  </header>
+
+  <section id="guess" aria-labelledby="gq">
+    <svg id="swings" viewBox="0 0 640 520" aria-hidden="true"></svg>
+    <div>
+      <h2 id="gq" data-k="g.q">A father and a small child sit on equal swings. Who takes longer for one swing?</h2>
+      <div class="picks" id="picks">
+        <button class="chip" type="button" data-v="a" data-k="g.a" data-touch>The father</button>
+        <button class="chip" type="button" data-v="b" data-k="g.b" data-touch>The child</button>
+        <button class="chip" type="button" data-v="c" data-k="g.c" data-touch>Both the same</button>
       </div>
+      <p id="told" aria-live="polite"></p>
+      <a class="chip main" id="tell" href="play.html?m=swing&go=exam" data-k="g.go" hidden>Tell her why</a>
     </div>
   </section>
 
-  <section id="cords" aria-hidden="true"></section>
-  <section id="shelf" aria-label="Six machines"></section>
-
-  <section id="more">
-    <details><summary>How does it know what I believe?</summary>
-      <p>It keeps every student you could possibly be. A machine with five cords has 4 × 4 × 4 × 4 × 4 = 1,024 of them, because each cord can be open, crossed, cut or unknown in your head.</p>
-      <p>Each answer makes some of them less likely, by Bayes’ rule. Their beads fall. The next question is the one expected to make the most beads fall.</p>
-      <p>A wrong answer is never marked wrong. Your version is strung up and run, and you say whether the world really looks like that. Indian logicians called this move <i>tarka</i>.</p>
-    </details>
-    <details><summary>Does it really understand speech?</summary>
-      <p>A small speech model turns your voice into text inside your browser. Then a word list for each language looks for a direction (more, less, faster, no change) and for the words of each reason. When it is not sure, it asks again in a simpler way.</p>
-      <p>Nothing you say leaves your device. The listener is a one-time download of about 70 MB, and only if you press Speak.</p>
-    </details>
-    <details><summary>What can’t it do?</summary>
-      <ul>
-        <li>It knows six machines and nothing else. An idea with no wheel for it goes unheard.</li>
-        <li>The ten Indian languages were written by machine and have not been checked by native speakers. Some lines will sound stiff.</li>
-        <li>No class has sat this exam yet. It was tested on made-up students and on answers written for the test.</li>
-        <li>On ten real recordings per language, the listener got 6 to 16 letters in a hundred wrong. A noisy room will be worse. Punjabi is the weakest.</li>
-        <li>The wheels show more and less, not how much.</li>
-      </ul>
-    </details>
-    <details><summary>Where does it come from?</summary>
-      <ul>
-        <li><a href="https://apps.dtic.mil/sti/tr/pdf/ADA097939.pdf">Collins and Stevens, 1981</a>: how good teachers question. The counterexamples and the running of a wrong idea to its end come from here.</li>
-        <li><a href="https://en.wikipedia.org/wiki/Nyaya">Nyāya logic</a>: claim, reason, everyday example, application, conclusion.</li>
-        <li><a href="https://www.qrg.northwestern.edu/papers/Files/qr-workshops/QR03/pdfs/QR03Goddijn.pdf">Goddijn, Bouwer and Bredeweg, 2003</a>: making questions out of a cause and effect model.</li>
-        <li><a href="https://www.eduhk.hk/apfslt/v16_issue2/kiray/page4.htm">What future teachers get wrong about floating</a> and <a href="https://core.ac.uk/download/288903174.pdf">what engineering students get wrong about sound</a>: two of the wrong ideas it listens for.</li>
-        <li>Listening: <a href="https://huggingface.co/udgamlabs/Shruti-ONNX">Shruti</a>. Her voice: <a href="https://github.com/AI4Bharat/Indic-TTS">AI4Bharat Indic-TTS</a>, a computer voice. Letters: <a href="https://github.com/EkType/Baloo2">Baloo 2</a>.</li>
-      </ul>
-    </details>
+  <section id="leave">
+    <img id="kept" src="start/keepsake.webp" width="720" height="960" loading="lazy" alt="A picture of a finished machine: wheels for sun, wind, damp air and spread, joined by cords to drying and cooling. One cord is red, marked: I had this backwards.">
+    <div><p class="k" data-k="get.k">You leave with</p><h2 data-k="get">A machine built from your own answers.</h2></div>
   </section>
 
-  <now-you-know>
-    <p>In a pressure cooker, water stays liquid at about 120 degrees.</p>
-    <p>The old Indian rule for convincing someone else has five steps, and one of them is an everyday example they have already seen.</p>
-    <p>Tell a friend: a heavier child does not swing slower. Try it with two equal swings.</p>
-  </now-you-know>
+  <section id="trust">
+    <h2 data-k="t.h">How far to trust it</h2>
+    <div class="two">
+      <div><em data-k="t.ok">Checked</em><b>99.7%</b><p data-k="t.ok1">wrong ideas found, in made-up students</p></div>
+      <div class="no"><em data-k="t.no">Not checked</em><p data-k="t.no1">No real student has tried it yet. No native speaker has checked the ten Indian languages.</p></div>
+    </div>
+    <a class="more" href="how.html" data-k="how">How it works</a>
+  </section>
+
+  <section id="last">
+    <h2 data-k="last">You know it. Can you say why?</h2>
+    <a class="chip main go" href="play.html" data-touch data-k="start">Start</a>
+    <ul class="facts"><li data-k="f1">5 minutes a machine</li><li data-k="f2">Phone or laptop</li><li data-k="f3">11 languages</li></ul>
+  </section>
 </main>
-<script type="module" src="src/app.js"></script>
-<script src="https://amogh-code.github.io/signature.js" defer></script>
+<div class="thumb"><a class="chip main go" href="play.html" data-touch data-k="start">Start</a></div>
+<noscript><p class="nojs">The machines need JavaScript. <a href="how.html">How it works</a> does not.</p></noscript>
+<script type="module" src="src/start.js"></script>
+<script src="https://amogh-code.github.io/signature.js" data-ink="light" defer></script>
 </body>
 </html>

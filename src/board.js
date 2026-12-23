@@ -2,7 +2,7 @@
 // An open cord turns two wheels together. A crossed cord turns them against each other.
 // That is all the logic there is, and it is enough to run anybody's idea of how a thing works.
 import { el, set, clamp, lerp, r1, C } from './draw.js';
-import { ICONS } from './icons.js';
+import { wheel, WINDOW, DEFS } from './wheel.js';
 import { SCENES } from './scenes.js';
 import { MACHINES } from './machines.js';
 
@@ -29,15 +29,10 @@ const TALL = {
   cooker: { hill: [72, 356, 57], lid: [228, 356, 57], press: [108, 562, 66], flame: [424, 372, 59], boil: [308, 576, 78], time: [508, 580, 64] },
 };
 
-const WINDOW = 'M0 322V128C0 74 44 66 84 44 118 26 140 18 158 0 176 18 198 26 232 44 272 66 316 74 316 128V322Z';
-
 export class Board {
   constructor(svg, { tall = false, onTurn = () => {}, onLetGo = () => {}, sound = {} } = {}) {
     this.svg = svg; this.onTurn = onTurn; this.onLetGo = onLetGo; this.sound = sound; this.tall = tall; this.pulse = {};
-    svg.innerHTML = `<defs>
-      <radialGradient id="gloss" cx=".34" cy=".26" r=".9"><stop offset="0" stop-color="#fff" stop-opacity=".62"/><stop offset=".22" stop-color="#fff" stop-opacity=".13"/><stop offset=".62" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#0a0e3a" stop-opacity=".42"/></radialGradient>
-      <radialGradient id="cast"><stop offset=".72" stop-color="#0a0f3c" stop-opacity=".5"/><stop offset="1" stop-color="#0a0f3c" stop-opacity="0"/></radialGradient>
-      <clipPath id="arch"><path d="${WINDOW}"/></clipPath></defs>`;
+    svg.innerHTML = `<defs>${DEFS}</defs>`;
     this.back = el('g', {}, svg); this.cordsG = el('g', {}, svg); this.wheelsG = el('g', {}, svg); this.front = el('g', {}, svg);
     this.#drag();
   }
@@ -87,14 +82,7 @@ export class Board {
     el('path', { d: 'M' + [...arc, ...inn].map((p) => `${r1(p[0])} ${r1(p[1])}`).join('L') + 'Z', fill: C.lime, opacity: 0.42 }, g);
     const halo = el('circle', { r: R + 17, fill: 'none', stroke: C.turmeric, 'stroke-width': 6, 'stroke-dasharray': '2 15', 'stroke-linecap': 'round', opacity: 0 }, g);
     el('circle', { r: R + 13, cx: 6, cy: 10, fill: 'url(#cast)' }, g);
-    const spin = el('g', {}, g);
-    el('circle', { r: R, fill: c1, stroke: C.ink, 'stroke-width': 3.5 }, spin);
-    el('circle', { r: R * 0.9, fill: 'none', stroke: c2, 'stroke-width': 3 }, spin);
-    const n = 12; for (let i = 0; i < n; i++) el('path', { d: `M0 ${r1(-R * 0.85)}q${r1(R * 0.11)} ${r1(R * 0.1)} 0 ${r1(R * 0.21)}q${r1(-R * 0.11)} ${r1(-R * 0.11)} 0 ${r1(-R * 0.21)}z`, fill: c2, transform: `rotate(${(i + 0.5) * (360 / n)})` }, spin);
-    el('circle', { cy: -R * 0.99, r: R * 0.15, fill: C.lime, stroke: C.ink, 'stroke-width': 3 }, spin); el('circle', { cy: -R * 0.99 - 2, cx: -2, r: R * 0.05, fill: '#fff' }, spin);
-    el('circle', { r: R * 0.6, fill: C.ivory, stroke: C.ink, 'stroke-width': 3 }, g);
-    const ic = el('g', { transform: `scale(${r1(R * 0.92) / 48}) translate(-24 -24)` }, g, ICONS[id]);
-    el('circle', { r: R, fill: 'url(#gloss)', 'pointer-events': 'none' }, g);
+    const { spin, ic } = wheel(g, R, [c1, c2], id);
     const name = el('text', { y: R + (this.tall ? 34 : 29), class: 'name', 'text-anchor': 'middle' }, g); this.#label(name, this.labels[id] ?? '', x);
     return { id, x, y, R, g, spin, halo, ic, name, a: 0, v: 0, to: 0, held: false, glow: 0, last: 0, seen: 0 };
   }
@@ -182,9 +170,9 @@ export class Board {
     for (const c of this.cords) {
       if (c.state === 'none') continue;
       const ds = this.#cordPath(c, dt), roll = this.wheels[c.l.from].a / 57.3 * this.wheels[c.l.from].R;
-      c.lines.forEach((L, i) => { L.shade.setAttribute('d', ds[i]); L.base.setAttribute('d', ds[i]); L.twist.setAttribute('d', ds[i]); set(L.twist, { 'stroke-dashoffset': r1(c.sign ? (i ? roll : -roll) : 0) }); set(L.shade, { transform: 'translate(4 7)' }); });
-      if (c.state === 'falling') { c.fall += dt; set(c.g, { transform: `translate(${r1(c.fall * 30)} ${r1(c.fall * c.fall * 900)}) rotate(${r1(c.fall * 9)} ${this.wheels[c.l.from].x} ${this.wheels[c.l.from].y})`, opacity: r1(clamp(1.3 - c.fall * 1.5, 0, 1) * 10) / 10 }); if (c.fall > 0.9) { c.state = 'none'; c.g.innerHTML = ''; c.g.removeAttribute('transform'); } }
-      else c.g.removeAttribute('transform');
+      c.lines.forEach((L, i) => { set(L.shade, { d: ds[i] }); set(L.base, { d: ds[i] }); set(L.twist, { d: ds[i], 'stroke-dashoffset': r1(c.sign ? (i ? roll : -roll) : 0) }); set(L.shade, { transform: 'translate(4 7)' }); });
+      if (c.state === 'falling') { c.fall += dt; set(c.g, { transform: `translate(${r1(c.fall * 30)} ${r1(c.fall * c.fall * 900)}) rotate(${r1(c.fall * 9)} ${this.wheels[c.l.from].x} ${this.wheels[c.l.from].y})`, opacity: r1(clamp(1.3 - c.fall * 1.5, 0, 1) * 10) / 10 }); if (c.fall > 0.9) { c.state = 'none'; c.g.innerHTML = ''; set(c.g, { transform: '' }); } }
+      else set(c.g, { transform: '' });
     }
     this.scene(v, t, dt, this.pulse); this.pulse = {};
     this.v = v;

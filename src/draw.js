@@ -8,7 +8,8 @@ export function el(tag, attrs = {}, parent = null, html = '') {
   parent?.appendChild(e);
   return e;
 }
-export const set = (e, attrs) => { for (const k in attrs) e.setAttribute(k, attrs[k]); };
+/** Set attributes, but leave the page alone when nothing changed. */
+export const set = (e, attrs) => { const was = e.was_ ??= {}; for (const k in attrs) if (was[k] !== attrs[k]) e.setAttribute(k, was[k] = attrs[k]); };
 export const clamp = (x, a = -1, b = 1) => Math.min(b, Math.max(a, x));
 export const lerp = (a, b, t) => a + (b - a) * t;
 export const r1 = (x) => Math.round(x * 10) / 10;

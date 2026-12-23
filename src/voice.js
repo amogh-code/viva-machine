@@ -1,10 +1,11 @@
 // Everything you hear. Speech is played from pre-made clips; wood, cord, beads and the
 // sitar string are made on the spot.
 export class Voice {
-  constructor(base = 'voice/') { this.base = base; this.packs = new Map(); this.index = new Map(); this.level = 0; this.who = null; this.muted = false; this.turn = 0; }
+  constructor(base = 'voice/') { this.base = base; this.packs = new Map(); this.index = new Map(); this.level = 0; this.who = null; this.muted = true; this.turn = 0; }
 
   /** Must be called from a tap or a key press at least once. */
-  wake() {
+  wake(anyway = false) {
+    if (this.muted && !anyway && !this.ctx) return;       // sound is off until someone asks for it
     if (!this.ctx) {
       const A = window.AudioContext || window.webkitAudioContext; if (!A) return;
       this.ctx = new A();
@@ -76,6 +77,7 @@ export class Voice {
   snap() { this.#hit(2600, 3, 0.05, 0.9); this.#tone(320, 70, 0.4, 0.3, 'triangle'); }
   beads(n) { const k = Math.min(34, 3 + n / 12); for (let i = 0; i < k; i++) this.#hit(2600 + Math.random() * 3200, 16, 0.05, 0.35, 0.12 + Math.random() * 0.85); }
   thud() { this.#tone(120, 60, 0.22, 0.8, 'sine'); this.#hit(500, 4, 0.06, 0.6); }
+  bell() { [1245, 2496, 3738].forEach((f, i) => this.#tone(f, f * 0.999, 1.1 - i * 0.3, 0.2 / (i + 1))); }
   glad() { [523, 659, 784, 1047].forEach((f, i) => this.#tone(f, f * 0.998, 0.7, 0.16, 'triangle', i * 0.09)); }
 
   /** A plucked string (Karplus-Strong), bright and buzzing like a sitar's. */

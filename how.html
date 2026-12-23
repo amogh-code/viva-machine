@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>How the Viva Machine works</title>
+<meta name="description" content="How a wooden examiner works out what you believe, what has been checked, what has not, and where the ideas come from.">
+<meta name="theme-color" content="#2f54bd">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="how.css">
+</head>
+<body class="howto">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs id="defs"></defs></svg>
+<main>
+  <nav><a class="more" href="./">Viva Machine</a><a class="more" href="play.html">Start</a></nav>
+
+  <header>
+    <h1>You are one of 1,024 students. She has to find out which.</h1>
+  </header>
+
+  <section id="beads">
+    <div class="pic door"><canvas id="curtain" aria-hidden="true"></canvas><svg id="doll" viewBox="0 0 420 600" aria-hidden="true"></svg><p class="count" aria-live="polite"><b id="count">1,024</b></p></div>
+    <div>
+      <h2>Every bead is a student you could be.</h2>
+      <p>Five cords hold up one machine. In your head each cord can be right, backwards, cut or missing. That makes 1,024 students.</p>
+      <div class="talk" aria-live="polite"><p class="q" id="q"></p><p class="a" id="a"></p></div>
+      <button class="chip main" id="ask" type="button" data-touch disabled>Ask a made-up student</button>
+    </div>
+  </section>
+
+  <section id="next">
+    <div class="pic"><ol id="bars" aria-label="What each question is worth"></ol></div>
+    <div>
+      <h2>She asks what will drop the most beads.</h2>
+      <p>The bars are the questions she could ask now. The longest one tells her most, so it goes next. Every answer changes the bars.</p>
+      <p class="small">Under the paint this is Bayes’ rule over all 1,024 students, each at three levels of carefulness, and the question with the largest expected information.</p>
+    </div>
+  </section>
+
+  <section id="run">
+    <div class="pic"><svg id="idea" viewBox="-30 -20 376 432" aria-hidden="true"></svg></div>
+    <div>
+      <h2>A wrong idea gets switched on.</h2>
+      <p>Say damp air dries clothes faster, and she strings it that way and turns the wheel. Then she asks: is that what you have seen?</p>
+      <div class="picks"><button class="chip" type="button" data-v="1" aria-pressed="true" data-touch>The wrong idea</button><button class="chip" type="button" data-v="-1" aria-pressed="false" data-touch>The world</button></div>
+      <p class="small">Indian logicians called the move <i>tarka</i>: grant the idea, follow it, see where it lands.</p>
+    </div>
+  </section>
+
+  <section id="read">
+    <div class="pic"><svg id="way" viewBox="-100 -100 200 200" aria-hidden="true"></svg><p id="got" aria-live="polite"></p></div>
+    <div>
+      <h2>She listens for which way.</h2>
+      <p>If the sun gets hotter, how fast will the clothes dry? Answer in any of the eleven languages, in its own letters or in English ones.</p>
+      <form id="try"><input id="said" aria-label="Your answer" autocomplete="off" autocapitalize="off" enterkeyhint="go" placeholder="Type an answer"><button class="chip main" type="submit" data-touch>Read it</button></form>
+      <div class="picks" id="eg"></div>
+      <p class="small">Nine scripts are turned into one alphabet of sounds, then matched against a word list for each language. If you speak, a small listener writes your words down first, inside your browser. Your voice goes nowhere.</p>
+    </div>
+  </section>
+
+  <section id="proof" class="full">
+    <h2>What has been checked</h2>
+    <div class="cards">
+      <div><b>90.5%</b><p>of a made-up student’s cords known after ten questions</p><div class="bar"><i style="--w:.905"></i><span>her way, 90.5</span></div><div class="bar dim"><i style="--w:.867"></i><span>fixed order, 86.7</span></div><div class="bar dim"><i style="--w:.818"></i><span>random, 81.8</span></div></div>
+      <div><b>99.7%</b><p>of wrong ideas found in 240 made-up exams. The price: she also doubted 10.7% of the right ones.</p></div>
+      <div><b>89 of 102</b><p>everyday typed answers understood on the first try. The other 13 were then fixed, so expect new misses.</p></div>
+      <div><b>724 of 737</b><p>answers understood when a computer voice spoke them, in eleven languages. Punjabi was weakest, 58 of 67.</p></div>
+    </div>
+    <h2>What has not</h2>
+    <ul class="not">
+      <li>No real student has sat this exam. Nobody knows yet whether it teaches better than a book.</li>
+      <li>No native speaker has checked the ten Indian languages. Some lines will sound stiff.</li>
+      <li>On ten real recordings a language, the listener got 6 to 16 letters in a hundred wrong. A noisy room will be worse.</li>
+    </ul>
+  </section>
+
+  <section id="cannot" class="full">
+    <h2>What it cannot tell you</h2>
+    <ul class="cannot">
+      <li><b>How clever you are.</b> It finds one idea at a time. It has no marks to give.</li>
+      <li><b>Anything beyond six machines.</b> An idea with no wheel for it goes unheard.</li>
+      <li><b>How much.</b> The wheels know more and less, not degrees or litres.</li>
+      <li><b>What you will still know next week.</b></li>
+    </ul>
+  </section>
+
+  <section id="from" class="full">
+    <h2>Where it comes from</h2>
+    <ul class="src">
+      <li><a href="https://apps.dtic.mil/sti/tr/pdf/ADA097939.pdf">Collins and Stevens, 1981</a> How good teachers question: counterexamples, and running a wrong idea to its end.</li>
+      <li><a href="https://en.wikipedia.org/wiki/Nyaya">Nyāya logic</a> Claim, reason, everyday example, application, conclusion.</li>
+      <li><a href="https://www.qrg.northwestern.edu/papers/Files/qr-workshops/QR03/pdfs/QR03Goddijn.pdf">Goddijn, Bouwer and Bredeweg, 2003</a> Making questions out of a model of cause and effect.</li>
+      <li><a href="https://www.eduhk.hk/apfslt/v16_issue2/kiray/page4.htm">Floating</a> and <a href="https://core.ac.uk/download/288903174.pdf">sound</a> Wrong ideas that real students hold, two of which she listens for.</li>
+      <li><a href="https://huggingface.co/udgamlabs/Shruti-ONNX">Shruti</a> The small speech model that listens. <a href="https://huggingface.co/datasets/google/fleurs">FLEURS</a> The real recordings it was tried on.</li>
+      <li><a href="https://github.com/AI4Bharat/Indic-TTS">AI4Bharat Indic-TTS</a> Her voice. It is a computer’s, not a person’s.</li>
+      <li><a href="https://github.com/EkType/Baloo2">Baloo 2</a> The letters.</li>
+    </ul>
+    <a class="chip main go" href="play.html" data-touch>Start</a>
+  </section>
+</main>
+<noscript><p class="nojs">The pictures on this page need JavaScript. The words do not.</p></noscript>
+<script type="module" src="src/how.js"></script>
+<script src="https://amogh-code.github.io/signature.js" data-ink="light" defer></script>
+</body>
+</html>

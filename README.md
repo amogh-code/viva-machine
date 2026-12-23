@@ -4,7 +4,7 @@
 
 A spoken exam that keeps asking why, in ten Indian languages and English. A wooden doll asks how something everyday works. Each answer you give is strung up as a machine of lacquered wheels and cotton cords. If your idea is wrong she runs your machine, and you see a world where wet weather dries clothes faster.
 
-![The drying machine](pictures/machine.jpg)
+![The first screen](pictures/start.jpg)
 
 | Cord | Means |
 |---|---|
@@ -13,6 +13,16 @@ A spoken exam that keeps asking why, in ten Indian languages and English. A wood
 | Cut | no effect |
 
 Six machines: drying clothes, a loaded boat, a swing, a sitar string, a bulb, a pressure cooker.
+
+| Page | What it is |
+|---|---|
+| `index.html` | the start page: what a viva is, our take, three small windows that run, one guess |
+| `play.html` | the machine itself. `?m=swing` picks a machine, `?go=exam` starts the questions, `?l=ta` picks a language |
+| `how.html` | the method, taken apart so you can poke it, what has been checked and what has not |
+
+On a laptop: 1 to 4 choose, Enter goes on, S speaks, T types, M turns her voice on, Escape leaves. On a phone everything sits under the thumb. Her voice is off until you ring the bell.
+
+![A wrong idea, running](pictures/wrong.jpg)
 
 ## How it thinks
 
@@ -47,10 +57,11 @@ node tools/simulate.mjs 40       # question choice against random questions
 - The Indian language text was written by machine and has not been checked by native speakers. Corrections are welcome in `content/*.txt`.
 - It has not been tried with a class.
 - The wheels show direction, not amount.
+- Tried in Chromium at laptop, tablet and phone sizes. Not tried on a real phone, in Safari or in Firefox.
 
 ## Change it
 
-Everything the examiner says and understands is in `content/`, one row per phrase and one column per language. A machine is a list of wheels and signed links in `src/machines.js`, plus one drawing in `src/scenes.js`. `tools/render_voice.py` speaks the lines again.
+Everything the examiner says and understands is in `content/` (`start.txt` holds the words of the pages), one row per phrase and one column per language. A machine is a list of wheels and signed links in `src/machines.js`, plus one drawing in `src/scenes.js`. `tools/render_voice.py` speaks the lines again.
 
 ## Credits
 

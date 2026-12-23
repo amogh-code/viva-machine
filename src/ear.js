@@ -24,6 +24,9 @@ export class Mic {
     return this.loading;
   }
 
+  /** Call off a download that is under way. */
+  abort() { this.worker?.terminate(); this.loading = this.lang = null; }
+
   async open(ctx) {
     if (this.node) return;
     this.stream = await navigator.mediaDevices.getUserMedia({ audio: { channelCount: 1, echoCancellation: true, noiseSuppression: true, autoGainControl: true } });

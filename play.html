@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Viva Machine</title>
+<meta name="description" content="A spoken exam in ten Indian languages that keeps asking why, and builds what you believe as a machine of wooden wheels you can turn.">
+<meta name="theme-color" content="#2f54bd">
+<meta property="og:title" content="Viva Machine">
+<meta property="og:description" content="Turn the sun. Then explain why the shirt dried. A wooden doll will build your answer as a machine and run it.">
+<meta property="og:image" content="https://amogh-code.github.io/viva-machine/pictures/machine.jpg">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="loading">
+<main>
+  <section id="play" aria-label="The machine">
+    <header id="top">
+      <div id="langs" role="radiogroup" aria-label="Language"></div>
+      <button id="bell" type="button" data-touch aria-pressed="false"><svg viewBox="0 0 48 48" aria-hidden="true"><g class="swing"><path d="M24 6v5" stroke="#18205a" stroke-width="4" stroke-linecap="round"/><path d="M24 9c9 0 12 7 12.500 15 .3 5 2 8 4.500 10H7c2.500-2 4.200-5 4.500-10C12 16 15 9 24 9z" fill="#f6bd12" stroke="#18205a" stroke-width="3" stroke-linejoin="round"/><circle cx="24" cy="38" r="5" fill="#c5162e" stroke="#18205a" stroke-width="3"/><path d="M17 26c.3-5 1.500-9 5-10.500" fill="none" stroke="#fff4d6" stroke-width="3" stroke-linecap="round"/></g><path class="off" d="M7 7l34 34" stroke="#18205a" stroke-width="9" stroke-linecap="round"/><path class="off" d="M7 7l34 34" stroke="#fff4d6" stroke-width="4" stroke-linecap="round"/></svg><span></span><kbd aria-hidden="true">M</kbd></button>
+    </header>
+    <div id="talk"><h1 id="say" aria-live="polite"></h1></div>
+    <div id="stage">
+      <canvas id="door" aria-hidden="true"></canvas>
+      <svg id="board" role="group" aria-label="Wheels and cords"></svg>
+      <p id="left" aria-live="polite"><b></b><span></span></p>
+    </div>
+    <img id="wait" src="img/icon.svg" alt="Loading" width="96" height="96">
+    <div id="hands">
+      <div id="note" role="status" hidden><p></p><div></div></div>
+      <div id="chips"></div>
+      <div id="speak" hidden>
+        <button id="mic" type="button" data-touch><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a3.500 3.500 0 0 0-3.500 3.500v5a3.500 3.500 0 0 0 7 0v-5A3.500 3.500 0 0 0 12 3zM5.500 11a6.500 6.500 0 0 0 13 0M12 17.500V21M8.500 21h7" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/></svg><span></span></button>
+        <form id="type"><input id="words" aria-label="Your answer" autocomplete="off" autocapitalize="off" enterkeyhint="send"><button type="submit" aria-label="Send" data-touch><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 5.500l6.500 6.500-6.500 6.500" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button></form>
+      </div>
+    </div>
+  </section>
+
+  <section id="cords" aria-hidden="true"></section>
+  <section id="shelf" aria-label="Six machines"></section>
+
+  <p id="all" hidden></p>
+  <p class="how"><a class="more" id="how" href="how.html">How it works</a></p>
+
+  <now-you-know>
+    <p>In a pressure cooker, water stays liquid at about 120 degrees.</p>
+    <p>The old Indian rule for convincing someone else has five steps, and one of them is an everyday example they have already seen.</p>
+    <p>Tell a friend: a heavier child does not swing slower. Try it with two equal swings.</p>
+  </now-you-know>
+</main>
+<noscript><p class="nojs">The machines need JavaScript. <a href="how.html">How it works</a> does not.</p></noscript>
+<p class="nojs" id="broken" hidden>This did not load. <a href="play.html">Try again</a></p>
+<script type="module" src="src/app.js" onerror="document.getElementById('broken').hidden=false;document.body.classList.remove('loading')"></script>
+<script src="https://amogh-code.github.io/signature.js" data-ink="light" defer></script>
+</body>
+</html>

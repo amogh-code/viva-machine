@@ -1,0 +1,54 @@
+@font-face{font-family:Toy;src:url(fonts/latin.woff2) format("woff2");font-weight:400 800;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F,U+20B9,U+2190-21FF,U+00D7}
+@font-face{font-family:Toy;src:url(fonts/devanagari.woff2) format("woff2");font-weight:400 800;font-display:swap;unicode-range:U+0900-097F,U+A8E0-A8FF,U+1CD0-1CFA,U+25CC}
+@font-face{font-family:Toy;src:url(fonts/bengali.woff2) format("woff2");font-weight:400 800;font-display:swap;unicode-range:U+0980-09FF}
+@font-face{font-family:Toy;src:url(fonts/gurmukhi.woff2) format("woff2");font-weight:400 800;font-display:swap;unicode-range:U+0A00-0A7F}
+@font-face{font-family:Toy;src:url(fonts/gujarati.woff2) format("woff2");font-weight:400 800;font-display:swap;unicode-range:U+0A80-0AFF}
+@font-face{font-family:Toy;src:url(fonts/oriya.woff2) format("woff2");font-weight:400 800;font-display:swap;unicode-range:U+0B00-0B7F}
+@font-face{font-family:Toy;src:url(fonts/tamil.woff2) format("woff2");font-weight:400 800;font-display:swap;unicode-range:U+0B80-0BFF}
+@font-face{font-family:Toy;src:url(fonts/telugu.woff2) format("woff2");font-weight:400 800;font-display:swap;unicode-range:U+0C00-0C7F}
+@font-face{font-family:Toy;src:url(fonts/kannada.woff2) format("woff2");font-weight:400 800;font-display:swap;unicode-range:U+0C80-0CFF}
+@font-face{font-family:Toy;src:url(fonts/malayalam.woff2) format("woff2");font-weight:400 800;font-display:swap;unicode-range:U+0D00-0D7F}
+@font-face{font-family:Bead;src:url(fonts/latin.woff2) format("woff2");font-weight:400 800;unicode-range:U+0041-005A}
+@font-face{font-family:Bead;src:url(fonts/bead-devanagari.woff2) format("woff2");font-weight:400 800;unicode-range:U+0900-097F}
+@font-face{font-family:Bead;src:url(fonts/bead-bengali.woff2) format("woff2");font-weight:400 800;unicode-range:U+0980-09FF}
+@font-face{font-family:Bead;src:url(fonts/bead-gurmukhi.woff2) format("woff2");font-weight:400 800;unicode-range:U+0A00-0A7F}
+@font-face{font-family:Bead;src:url(fonts/bead-gujarati.woff2) format("woff2");font-weight:400 800;unicode-range:U+0A80-0AFF}
+@font-face{font-family:Bead;src:url(fonts/bead-oriya.woff2) format("woff2");font-weight:400 800;unicode-range:U+0B00-0B7F}
+@font-face{font-family:Bead;src:url(fonts/bead-tamil.woff2) format("woff2");font-weight:400 800;unicode-range:U+0B80-0BFF}
+@font-face{font-family:Bead;src:url(fonts/bead-telugu.woff2) format("woff2");font-weight:400 800;unicode-range:U+0C00-0C7F}
+@font-face{font-family:Bead;src:url(fonts/bead-kannada.woff2) format("woff2");font-weight:400 800;unicode-range:U+0C80-0CFF}
+@font-face{font-family:Bead;src:url(fonts/bead-malayalam.woff2) format("woff2");font-weight:400 800;unicode-range:U+0D00-0D7F}
+
+:root{background:var(--wall) url(img/wall.webp) 0 0/640px 640px;--wall:#2f54bd;--ivory:#fff4d6;--lime:#f4efdf;--ink:#18205a;--lac:#c5162e;--turmeric:#f6bd12;--green:#1b8a59;--spring:var(--amogh-spring,cubic-bezier(.3,1.7,.5,1));--spring-time:var(--amogh-spring-time,.6s)}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{min-width:0;font-family:Toy,system-ui,sans-serif;color:var(--ivory);overflow-x:hidden;line-height:1.35}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:4px solid var(--turmeric);outline-offset:3px;border-radius:12px}
+
+@keyframes in{from{transform:translateY(16px) scale(.96);opacity:0}}
+
+/* language beads on a string */
+#langs{display:flex;justify-content:center;gap:clamp(3px,.7vw,11px);padding:0 8px;position:relative;align-self:start;margin:0 auto;width:min(100%,640px)}
+#langs::before{content:"";position:absolute;left:-60vw;right:-60vw;top:50%;height:3px;background:var(--lime);opacity:.75}
+#langs button{position:relative;flex:0 1 46px;aspect-ratio:1;min-width:0;border:2.5px solid var(--ink);border-radius:50%;font:700 clamp(14px,3.9vw,22px)/1 Bead,Toy,sans-serif;padding:0;cursor:pointer;color:var(--ivory);background:radial-gradient(circle at 34% 28%,rgba(255,255,255,.65) 0 7%,rgba(255,255,255,.12) 20%,transparent 46%),var(--c,var(--lac));transition:transform var(--spring-time) var(--spring);display:grid;place-items:center}
+#langs button:nth-child(3n+2){--c:var(--green)}#langs button:nth-child(3n){--c:#7a2468}
+#langs button[aria-checked=true]{--c:var(--turmeric);color:var(--ink);transform:translateY(5px) scale(1.2);z-index:1}
+#langs button:hover{transform:translateY(4px)}#langs button[aria-checked=true]:hover{transform:translateY(5px) scale(1.2)}
+.chip{display:flex;align-items:center;gap:.55em;min-height:56px;max-width:27em;padding:8px 22px 6px;border:3px solid var(--ink);border-radius:30px;background:var(--ivory);color:var(--ink);font-weight:700;font-size:clamp(16px,1.35vw,20px);line-height:1.15;text-align:left;cursor:pointer;box-shadow:0 6px 0 var(--ink);transition:transform var(--spring-time) var(--spring),box-shadow .15s,background .2s;animation:in var(--spring-time) var(--spring) backwards}
+.chip:nth-child(2){animation-delay:.06s}.chip:nth-child(3){animation-delay:.12s}
+.chip:hover{transform:translateY(-3px)}.chip:active,.chip.picked{transform:translateY(5px);box-shadow:0 1px 0 var(--ink)}
+.chip.picked{background:var(--turmeric)}.chip.main{background:var(--turmeric)}.chip.red{background:var(--lac);color:#fff}
+
+.more{display:inline-block;color:var(--ivory);font-weight:700;padding:12px 10px;text-underline-offset:4px;text-decoration-thickness:2px}.more:hover{color:var(--turmeric)}
+a.chip{text-decoration:none;width:max-content;animation:none}
+.go{min-height:70px;padding:12px 44px 9px;font-size:clamp(26px,2.2vw,34px);font-weight:800;border-radius:40px;justify-content:center}
+kbd{font:700 .86em/1 Toy,sans-serif;display:inline-block;border:2px solid currentColor;border-bottom-width:4px;border-radius:8px;padding:.32em .6em .2em;margin-left:.3em}
+.nojs{position:fixed;inset:auto 16px 90px;z-index:9;background:var(--ivory);color:var(--ink);border:3px solid var(--ink);border-radius:20px;padding:16px 20px;font-weight:600}
+
+/* on a phone the beads are a string you slide */
+@media (max-width:760px) and (orientation:portrait){
+#langs{width:100%;justify-content:flex-start;gap:9px;padding:5px 14px 9px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;touch-action:pan-x;background:linear-gradient(var(--lime),var(--lime)) 0 50%/100% 3px no-repeat;mask:linear-gradient(90deg,transparent,#000 18px calc(100% - 18px),transparent)}
+#langs::-webkit-scrollbar,#langs::before{display:none}#langs button{flex:0 0 44px;font-size:21px}
+#langs button[aria-checked=true]{transform:translateY(2px) scale(1.12)}#langs button:hover{transform:none}#langs button[aria-checked=true]:hover{transform:translateY(2px) scale(1.12)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}

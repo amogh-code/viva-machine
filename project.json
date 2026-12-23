@@ -1,23 +1,40 @@
 {
   "title": "Viva Machine",
   "words": "Asking why",
+  "play": "play.html",
   "what": [
     "A wooden doll asks how something everyday works, in ten Indian languages or English, and keeps asking why.",
     "What you believe is strung up as a machine of lacquered wheels and cotton cords. If the idea is wrong she runs your machine, and you see a world where damp air dries clothes faster.",
     "It is for anyone who has passed an exam on something and still wonders whether they get it."
   ],
   "pictures": [
-    { "src": "https://amogh-code.github.io/viva-machine/pictures/machine.jpg", "say": "Turn the sun" },
-    { "src": "https://amogh-code.github.io/viva-machine/pictures/wrong.jpg", "say": "A wrong idea, running" },
-    { "src": "https://amogh-code.github.io/viva-machine/pictures/why.jpg", "say": "Why? In Tamil" },
-    { "src": "https://amogh-code.github.io/viva-machine/pictures/works.jpg", "say": "Built from your answers" },
-    { "src": "https://amogh-code.github.io/viva-machine/pictures/phone.jpg", "say": "A swing, in Bengali" }
+    {
+      "src": "https://amogh-code.github.io/viva-machine/pictures/start.jpg",
+      "say": "An exam out loud"
+    },
+    {
+      "src": "https://amogh-code.github.io/viva-machine/pictures/wrong.jpg",
+      "say": "A wrong idea, running"
+    },
+    {
+      "src": "https://amogh-code.github.io/viva-machine/pictures/why.jpg",
+      "say": "Why? In Tamil"
+    },
+    {
+      "src": "https://amogh-code.github.io/viva-machine/pictures/keep.jpg",
+      "say": "The picture you keep"
+    },
+    {
+      "src": "https://amogh-code.github.io/viva-machine/pictures/phone.jpg",
+      "say": "A swing, in Bengali"
+    }
   ],
   "use": [
-    "Turn a wheel and watch the window change. Tap a bead at the top to change language.",
-    "Press explain, then answer by tapping, typing or speaking.",
+    "Read the first screen, make one guess about a swing, then press Start.",
+    "Turn a wheel and watch the window change. The beads at the top change the language.",
+    "Press explain, then answer by tapping, typing or speaking. Her voice is off until you ring the bell.",
     "Or press watch, and see her find the mistake in a made-up student.",
-    "There are six machines: drying clothes, a loaded boat, a swing, a sitar, a bulb and a pressure cooker."
+    "Finish a machine and keep a picture of it, with the ideas you had wrong marked in red. There are six machines: drying clothes, a loaded boat, a swing, a sitar, a bulb and a pressure cooker."
   ],
   "built": [
     "It keeps every student you could possibly be. A machine with five cords has 1,024 of them, and each answer makes some less likely. The next question is the one that should rule out the most.",
@@ -27,24 +44,60 @@
     "The first version of the reader got 89 of 102 everyday answers right. The 13 it missed were then fixed."
   ],
   "stack": [
-    { "name": "JavaScript", "why": "The examiner, the answer reader and the drawings are plain modules with no framework and no build step." },
-    { "name": "SVG and Canvas", "why": "The wheels, cords and doll are SVG on springs. The bead curtain is a canvas." },
-    { "name": "ONNX Runtime Web", "why": "Runs the Shruti speech model in the browser, and only if you press speak." },
-    { "name": "Indic-TTS", "why": "Made the examiner's lines ahead of time, so she speaks at once. No real person was recorded." },
-    { "name": "Node", "why": "Checks every phrase in every language and plays thousands of made-up exams." }
+    {
+      "name": "JavaScript",
+      "why": "The examiner, the answer reader and the drawings are plain modules with no framework and no build step."
+    },
+    {
+      "name": "SVG and Canvas",
+      "why": "The wheels, cords and doll are SVG on springs. The bead curtain is a canvas."
+    },
+    {
+      "name": "ONNX Runtime Web",
+      "why": "Runs the Shruti speech model in the browser, and only if you press speak."
+    },
+    {
+      "name": "Indic-TTS",
+      "why": "Made the examiner's lines ahead of time, so she speaks at once. No real person was recorded."
+    },
+    {
+      "name": "Node",
+      "why": "Checks every phrase in every language and plays thousands of made-up exams."
+    }
   ],
   "research": [
-    { "text": "How skilled teachers question: counterexamples, and following a wrong idea to where it breaks.", "source": "Collins and Stevens, A Cognitive Theory of Interactive Teaching", "url": "https://apps.dtic.mil/sti/tr/pdf/ADA097939.pdf" },
-    { "text": "Indian logic convinces someone in five steps, and tests a claim by supposing the opposite.", "source": "Nyaya, Wikipedia", "url": "https://en.wikipedia.org/wiki/Nyaya" },
-    { "text": "Tutoring questions can be made from a cause and effect model.", "source": "Goddijn, Bouwer and Bredeweg, 2003", "url": "https://www.qrg.northwestern.edu/papers/Files/qr-workshops/QR03/pdfs/QR03Goddijn.pdf" },
-    { "text": "Some future teachers think deeper water pushes up harder. The boat machine listens for it.", "source": "Kiray and others, Asia-Pacific Forum on Science Learning and Teaching", "url": "https://www.eduhk.hk/apfslt/v16_issue2/kiray/page4.htm" },
-    { "text": "Ten real recordings in each language, used only to test the listening. None are on the site.", "source": "FLEURS, Google", "url": "https://huggingface.co/datasets/google/fleurs" }
+    {
+      "text": "How skilled teachers question: counterexamples, and following a wrong idea to where it breaks.",
+      "source": "Collins and Stevens, A Cognitive Theory of Interactive Teaching",
+      "url": "https://apps.dtic.mil/sti/tr/pdf/ADA097939.pdf"
+    },
+    {
+      "text": "Indian logic convinces someone in five steps, and tests a claim by supposing the opposite.",
+      "source": "Nyaya, Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Nyaya"
+    },
+    {
+      "text": "Tutoring questions can be made from a cause and effect model.",
+      "source": "Goddijn, Bouwer and Bredeweg, 2003",
+      "url": "https://www.qrg.northwestern.edu/papers/Files/qr-workshops/QR03/pdfs/QR03Goddijn.pdf"
+    },
+    {
+      "text": "Some future teachers think deeper water pushes up harder. The boat machine listens for it.",
+      "source": "Kiray and others, Asia-Pacific Forum on Science Learning and Teaching",
+      "url": "https://www.eduhk.hk/apfslt/v16_issue2/kiray/page4.htm"
+    },
+    {
+      "text": "Ten real recordings in each language, used only to test the listening. None are on the site.",
+      "source": "FLEURS, Google",
+      "url": "https://huggingface.co/datasets/google/fleurs"
+    }
   ],
   "limits": [
     "Native speakers have not checked the ten Indian languages. The lines and word lists were written by machine, so some will sound stiff.",
     "No class has sat this exam yet. The scores come from made-up students and answers written for the test.",
     "It knows six machines. An idea with no wheel for it goes unheard.",
     "On clean recordings the listener got 6 to 16 letters in a hundred wrong. A noisy room will be worse. Punjabi is the weakest.",
-    "Pressing speak for the first time downloads about 70 MB."
+    "It was tested in one desktop browser at phone and laptop sizes, not on a real phone, in Safari or in Firefox.",
+    "Pressing speak for the first time downloads about 70 MB. It asks first."
   ]
 }

@@ -1,46 +1,10 @@
-@font-face{font-family:Toy;src:url(fonts/latin.woff2) format("woff2");font-weight:400 800;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F,U+20B9,U+2190-21FF,U+00D7}
-@font-face{font-family:Toy;src:url(fonts/devanagari.woff2) format("woff2");font-weight:400 800;font-display:swap;unicode-range:U+0900-097F,U+A8E0-A8FF,U+1CD0-1CFA,U+25CC}
-@font-face{font-family:Toy;src:url(fonts/bengali.woff2) format("woff2");font-weight:400 800;font-display:swap;unicode-range:U+0980-09FF}
-@font-face{font-family:Toy;src:url(fonts/gurmukhi.woff2) format("woff2");font-weight:400 800;font-display:swap;unicode-range:U+0A00-0A7F}
-@font-face{font-family:Toy;src:url(fonts/gujarati.woff2) format("woff2");font-weight:400 800;font-display:swap;unicode-range:U+0A80-0AFF}
-@font-face{font-family:Toy;src:url(fonts/oriya.woff2) format("woff2");font-weight:400 800;font-display:swap;unicode-range:U+0B00-0B7F}
-@font-face{font-family:Toy;src:url(fonts/tamil.woff2) format("woff2");font-weight:400 800;font-display:swap;unicode-range:U+0B80-0BFF}
-@font-face{font-family:Toy;src:url(fonts/telugu.woff2) format("woff2");font-weight:400 800;font-display:swap;unicode-range:U+0C00-0C7F}
-@font-face{font-family:Toy;src:url(fonts/kannada.woff2) format("woff2");font-weight:400 800;font-display:swap;unicode-range:U+0C80-0CFF}
-@font-face{font-family:Toy;src:url(fonts/malayalam.woff2) format("woff2");font-weight:400 800;font-display:swap;unicode-range:U+0D00-0D7F}
-@font-face{font-family:Bead;src:url(fonts/latin.woff2) format("woff2");font-weight:400 800;unicode-range:U+0041-005A}
-@font-face{font-family:Bead;src:url(fonts/bead-devanagari.woff2) format("woff2");font-weight:400 800;unicode-range:U+0900-097F}
-@font-face{font-family:Bead;src:url(fonts/bead-bengali.woff2) format("woff2");font-weight:400 800;unicode-range:U+0980-09FF}
-@font-face{font-family:Bead;src:url(fonts/bead-gurmukhi.woff2) format("woff2");font-weight:400 800;unicode-range:U+0A00-0A7F}
-@font-face{font-family:Bead;src:url(fonts/bead-gujarati.woff2) format("woff2");font-weight:400 800;unicode-range:U+0A80-0AFF}
-@font-face{font-family:Bead;src:url(fonts/bead-oriya.woff2) format("woff2");font-weight:400 800;unicode-range:U+0B00-0B7F}
-@font-face{font-family:Bead;src:url(fonts/bead-tamil.woff2) format("woff2");font-weight:400 800;unicode-range:U+0B80-0BFF}
-@font-face{font-family:Bead;src:url(fonts/bead-telugu.woff2) format("woff2");font-weight:400 800;unicode-range:U+0C00-0C7F}
-@font-face{font-family:Bead;src:url(fonts/bead-kannada.woff2) format("woff2");font-weight:400 800;unicode-range:U+0C80-0CFF}
-@font-face{font-family:Bead;src:url(fonts/bead-malayalam.woff2) format("woff2");font-weight:400 800;unicode-range:U+0D00-0D7F}
-
-:root{--wall:#2f54bd;--ivory:#fff4d6;--lime:#f4efdf;--ink:#18205a;--lac:#c5162e;--turmeric:#f6bd12;--green:#1b8a59;--spring:var(--amogh-spring,cubic-bezier(.3,1.7,.5,1));--spring-time:var(--amogh-spring-time,.6s)}
-*{box-sizing:border-box;margin:0}
-html{background:var(--wall);scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{min-width:0;font-family:Toy,system-ui,sans-serif;color:var(--ivory);background-color:var(--wall);background-size:640px 640px;overflow-x:hidden;line-height:1.35}
-button,input{font:inherit;color:inherit}
-:focus-visible{outline:4px solid var(--turmeric);outline-offset:3px;border-radius:12px}
-
 #play{position:relative;height:100svh;min-height:600px;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr) auto;padding:14px 0 16px;overflow:hidden;overflow:clip}
 
-/* language beads on a string */
-#langs{display:flex;justify-content:center;gap:clamp(3px,.7vw,11px);padding:0 8px;position:relative;align-self:start;margin:0 auto;width:min(100%,640px)}
-#langs::before{content:"";position:absolute;left:-60vw;right:-60vw;top:50%;height:3px;background:var(--lime);opacity:.75}
-#langs button{position:relative;flex:0 1 46px;aspect-ratio:1;min-width:0;border:2.5px solid var(--ink);border-radius:50%;font:700 clamp(14px,3.9vw,22px)/1 Bead,Toy,sans-serif;padding:0;cursor:pointer;color:var(--ivory);background:radial-gradient(circle at 34% 28%,rgba(255,255,255,.65) 0 7%,rgba(255,255,255,.12) 20%,transparent 46%),var(--c,var(--lac));transition:transform var(--spring-time) var(--spring);display:grid;place-items:center}
-#langs button:nth-child(3n+2){--c:var(--green)}#langs button:nth-child(3n){--c:#7a2468}
-#langs button[aria-checked=true]{--c:var(--turmeric);color:var(--ink);transform:translateY(5px) scale(1.2);z-index:1}
-#langs button:hover{transform:translateY(4px)}#langs button[aria-checked=true]:hover{transform:translateY(5px) scale(1.2)}
 
 #talk{height:clamp(92px,14.5svh,140px);display:grid;place-items:center;text-align:center;padding:10px 20px 4px;}
 h1{font-weight:800;font-size:clamp(25px,3.3vw,50px);line-height:1.14;letter-spacing:-.005em;text-wrap:balance;max-width:26em;text-shadow:0 3px 0 rgba(13,20,80,.55)}
 h1.big{font-size:clamp(50px,min(9vw,14svh),126px);line-height:1.02}h1.big:not(:lang(en)){line-height:1.2;font-size:clamp(44px,min(6.7vw,10.4svh),96px);margin-top:-.12em}
 h1.in{animation:in var(--spring-time) var(--spring)}
-@keyframes in{from{transform:translateY(16px) scale(.96);opacity:0}}
 h1 em{font-style:normal;color:var(--turmeric)}
 h1 small{display:block;font-size:.52em;font-weight:600;opacity:.85;margin-top:.25em}
 
@@ -59,10 +23,6 @@ h1 small{display:block;font-size:.52em;font-weight:600;opacity:.85;margin-top:.2
 
 #hands{height:138px;display:grid;grid-template-columns:minmax(0,1fr);align-content:start;justify-items:center;gap:10px;padding:6px 14px 0;position:relative;z-index:2}
 #chips{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;min-height:56px}
-.chip{display:flex;align-items:center;gap:.55em;min-height:56px;max-width:27em;padding:8px 22px 6px;border:3px solid var(--ink);border-radius:30px;background:var(--ivory);color:var(--ink);font-weight:700;font-size:clamp(16px,1.35vw,20px);line-height:1.15;text-align:left;cursor:pointer;box-shadow:0 6px 0 var(--ink);transition:transform var(--spring-time) var(--spring),box-shadow .15s,background .2s;animation:in var(--spring-time) var(--spring) backwards}
-.chip:nth-child(2){animation-delay:.06s}.chip:nth-child(3){animation-delay:.12s}
-.chip:hover{transform:translateY(-3px)}.chip:active,.chip.picked{transform:translateY(5px);box-shadow:0 1px 0 var(--ink)}
-.chip.picked{background:var(--turmeric)}.chip.main{background:var(--turmeric)}.chip.red{background:var(--lac);color:#fff}
 #chips.four .chip:last-child{padding:8px 0 6px;width:56px;justify-content:center;font-size:24px}
 #chips.list{flex-wrap:nowrap;max-width:1240px}#chips.list .chip{flex:0 1 auto;font-size:clamp(15px,1.2vw,18px);border-radius:22px;padding:8px 18px 6px}
 .chip svg{width:34px;height:34px;flex:none}
@@ -71,7 +31,8 @@ h1 small{display:block;font-size:.52em;font-weight:600;opacity:.85;margin-top:.2
 #mic{display:flex;align-items:center;gap:8px;border:3px solid var(--ink);border-radius:30px;background:var(--lac);color:#fff;font-weight:700;padding:5px 18px 4px 12px;min-height:46px;cursor:pointer;position:relative;overflow:hidden;isolation:isolate}
 #mic svg{width:24px;height:24px}#mic::before{content:"";position:absolute;inset:0;background:var(--green);transform-origin:left;transform:scaleX(var(--p,0));z-index:-1;transition:transform .2s}
 #mic.on{background:var(--green);box-shadow:0 0 0 calc(var(--v,0)*22px) rgba(246,189,18,.55)}
-#type input{width:13em;max-width:44vw;min-height:46px;border:3px solid var(--ink);border-radius:30px;background:rgba(255,244,214,.14);padding:4px 18px 2px;color:var(--ivory);font-weight:600}
+#type{position:relative}#type button{position:absolute;right:3px;top:0;bottom:0;width:46px;border:0;border-radius:50px;background:none;color:var(--ivory);display:grid;place-items:center;cursor:pointer}#type button svg{width:22px;height:22px}#type input:focus+button{color:var(--ink)}
+#type input{width:14em;max-width:48vw;padding-right:48px!important;min-height:46px;border:3px solid var(--ink);border-radius:30px;background:rgba(255,244,214,.14);padding:4px 18px 2px;color:var(--ivory);font-weight:600}
 #type input::placeholder{color:var(--ivory);opacity:.75}#type input:focus{background:var(--ivory);color:var(--ink);outline:none}
 
 #cords{display:grid;grid-template-columns:repeat(3,minmax(0,300px));justify-content:center;gap:clamp(10px,4vw,60px);padding:70px 20px 10px;text-align:center;font-weight:700;font-size:clamp(15px,1.7vw,24px)}
@@ -79,16 +40,10 @@ h1 small{display:block;font-size:.52em;font-weight:600;opacity:.85;margin-top:.2
 #shelf{display:grid;grid-template-columns:repeat(3,minmax(0,340px));justify-content:center;gap:clamp(16px,3.4vw,54px);padding:60px 20px 80px}
 #shelf button{background:none;border:0;padding:0;cursor:pointer;font-weight:800;font-size:clamp(17px,2vw,29px);line-height:1.15;transition:transform var(--spring-time) var(--spring)}
 #shelf button:hover{transform:translateY(-8px) rotate(-.6deg)}#shelf svg{width:100%;display:block;overflow:visible;margin-bottom:12px}
-#more{max-width:720px;margin:0 auto;padding:0 20px 70px;display:grid;gap:12px}
-details{background:var(--ivory);color:var(--ink);border:3px solid var(--ink);border-radius:22px;padding:0 22px}
-summary{font-weight:800;font-size:20px;padding:14px 0 11px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:12px}summary::-webkit-details-marker{display:none}
-summary::after{content:"";width:22px;height:22px;flex:none;border-radius:50%;border:3px solid var(--ink);background:var(--lac);transition:transform var(--spring-time) var(--spring);margin-top:2px}details[open] summary::after{background:var(--turmeric);transform:scale(1.3)}
-details p,details li{font-weight:500;margin-bottom:12px;font-size:17px}details ul{padding-left:20px}details a{color:var(--lac)}
 now-you-know{display:block;max-width:720px;margin:0 auto;padding:0 20px 120px;font-size:19px}
 
 .tall #play{padding:9px 0 6px;min-height:560px}
 .tall #talk{height:clamp(84px,12.4svh,150px);padding:7px 12px 0}.tall h1{font-size:clamp(21px,5.9vw,38px)}.tall h1.big{font-size:clamp(44px,14vw,96px)}.tall h1.big:not(:lang(en)){font-size:clamp(38px,11.5vw,84px)}.tall h1.long{font-size:clamp(18px,5vw,32px)}
-.tall #langs{gap:2.5px;padding:0 6px}.tall #langs button{border-width:2px}
 .tall #hands{height:190px;padding:2px 10px 0;gap:7px}
 .tall #chips{gap:7px;min-height:48px;width:100%;max-width:560px}.tall .chip{min-height:48px;padding:5px 15px 3px;font-size:16px;box-shadow:0 4px 0 var(--ink);gap:.35em;border-width:2.5px}.tall .chip:active,.tall .chip.picked{transform:translateY(3px)}.tall .chip svg{width:25px;height:25px}
 .tall #chips.four{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) 44px}.tall #chips.four .chip{flex-direction:column;justify-content:center;text-align:center;font-size:13.5px;border-radius:18px;padding:6px 4px 4px;gap:1px;min-height:84px}.tall #chips.four .chip:last-child{width:auto;font-size:22px}.tall #chips.four.wordy .chip:not(:last-child){font-size:11.6px;line-height:1.12;padding:5px 2px 3px}
@@ -103,4 +58,31 @@ body:not(.tall) #talk{height:46px;padding:2px 16px 0}body:not(.tall) h1{font-siz
 body:not(.tall) #hands{height:54px;grid-template-columns:auto auto;justify-content:center;align-items:center;align-content:center;column-gap:8px;padding:0 8px 0 56px}body:not(.tall) #chips{gap:6px;flex-wrap:nowrap;min-height:44px;align-items:center}
 body:not(.tall) .chip,body:not(.tall) #chips.list .chip{min-height:42px;font-size:12.5px;padding:3px 11px 1px;line-height:1.1;border-width:2px;border-radius:20px;box-shadow:0 3px 0 var(--ink)}body:not(.tall) .chip svg{width:20px;height:20px}body:not(.tall) #chips.four .chip:last-child{width:42px;font-size:18px;padding:0;flex:none}
 body:not(.tall) #chips.list .chip{font-size:11.5px;line-height:1.05}body:not(.tall) #mic{min-height:42px;font-size:14px;padding:3px 13px 2px 9px}body:not(.tall) #type,body:not(.tall) #left span{display:none}body:not(.tall) #left b{font-size:18px}}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+#top #langs::before{right:calc(50% - 50vw + var(--bell,150px) + 20px)}
+/* the bell: her voice is off until you ring it */
+@media (pointer:coarse) and (min-height:501px){#type input,.tall #type input,#mic,.tall #mic{min-height:48px}}
+#top{position:relative;min-width:0}
+#bell{position:absolute;right:22px;top:4px;display:flex;align-items:center;gap:7px;background:none;border:0;padding:4px 6px;cursor:pointer;color:var(--ivory);font-weight:700;font-size:16px;min-height:46px;transition:transform var(--spring-time) var(--spring)}
+#bell svg{width:38px;height:38px;overflow:visible}#bell:hover{transform:scale(1.06)}#bell:active{transform:scale(.94)}
+#bell[aria-pressed=true] .off{display:none}#bell[aria-pressed=false] .swing{opacity:.75}
+#bell .swing{transform-origin:24px 8px;transition:transform var(--spring-time) var(--spring)}#bell[aria-pressed=true] .swing{transform:rotate(9deg)}
+#bell.ring .swing{animation:ring 1.1s ease-in-out 5}@keyframes ring{0%,100%{transform:rotate(0)}20%{transform:rotate(20deg)}45%{transform:rotate(-16deg)}70%{transform:rotate(9deg)}}
+
+/* waiting, notes and mistakes */
+#wait{position:absolute;left:50%;top:50%;margin:-48px;z-index:3;opacity:0;pointer-events:none}.loading #wait{animation:show .3s .35s forwards,roll 1.1s linear infinite}@keyframes show{to{opacity:1}}@keyframes roll{to{rotate:360deg}}
+.loading #stage,.loading #hands{visibility:hidden}
+#note{position:absolute;bottom:calc(100% + 4px);left:0;right:0;margin:0 auto;z-index:4;width:fit-content;max-width:min(440px,calc(100vw - 28px));background:var(--ivory);color:var(--ink);border:3px solid var(--ink);border-radius:22px;padding:14px 20px 12px;font-weight:700;font-size:18px;line-height:1.25;text-align:center;box-shadow:0 7px 0 rgba(13,20,80,.45);animation:in var(--spring-time) var(--spring)}
+#note[hidden]{display:none}#note div{display:flex;gap:10px;justify-content:center}#note div:not(:empty){margin-top:12px}#note .chip{font-size:17px;min-height:48px;padding:6px 20px 4px;animation:none;background:#fff}#note .chip.main{background:var(--turmeric)}
+#type input.no{animation:no .4s}@keyframes no{20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
+.chip.busy{opacity:.6;cursor:progress}
+.chip kbd{display:none;border-width:2px;border-bottom-width:3px;font-size:13px;padding:.3em .45em .12em;margin:0 -4px 0 4px;opacity:.6;border-radius:6px}#bell kbd{font-size:13px;opacity:.75;margin:0}
+@media (hover:hover) and (pointer:fine) and (min-height:501px){.chip kbd{display:inline-block}#chips.four .chip:last-child{width:auto;padding:8px 16px 6px}.chip:hover kbd{opacity:1}}
+@media (hover:none),(pointer:coarse){#bell kbd{display:none}}
+.how,#all{text-align:center;padding:0 20px 40px}#all{font-weight:800;font-size:clamp(24px,3vw,40px);color:var(--turmeric);padding-bottom:16px;margin-top:-30px}
+#shelf .garland{display:none}#shelf .done .garland{display:block}
+
+@media (max-width:760px) and (orientation:portrait){#top{display:grid;grid-template-columns:minmax(0,1fr) 56px;align-items:center}#bell{position:static;padding:0;justify-content:center;width:50px;min-height:48px}#bell span{display:none}
+.tall #speak{width:100%;max-width:560px;justify-self:center;justify-content:flex-end;padding-left:44px}.tall #type{flex:0 1 auto;min-width:0}.tall #mic{min-height:46px;min-width:118px;justify-content:center}.tall #type input{min-height:46px;font-size:16px;width:100%;max-width:none}}
+@media (max-width:1180px) and (min-width:761px),(max-height:500px){#bell span,#bell kbd{display:none}#bell{right:10px;top:0;min-height:40px}}
+@media (max-height:500px) and (orientation:landscape){#bell svg{width:32px;height:32px}}
