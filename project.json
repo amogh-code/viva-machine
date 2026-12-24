@@ -1,6 +1,9 @@
 {
   "title": "Viva Machine",
   "words": "Asking why",
+  "line": "Explain how everyday things work to a wooden doll who keeps asking why.",
+  "section": "philosophy",
+  "wow": 2,
   "play": "play.html",
   "what": [
     "A wooden doll asks how something everyday works, in ten Indian languages or English, and keeps asking why.",
