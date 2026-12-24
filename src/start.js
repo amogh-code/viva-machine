@@ -4,30 +4,20 @@ import { wheel, arch, cord, DEFS } from './wheel.js';
 import { SCENES } from './scenes.js';
 import { ICONS } from './icons.js';
 import { Doll } from './doll.js';
-import { Curtain } from './curtain.js';
-import { WORDS } from './words.js';
-import { beads, firstLang, remember, recall, calm } from './wall.js';
+import { Doorway } from './doorway.js';
+import { Idea } from './idea.js';
+import { ROOMS } from './rooms.js';
+import { spring, live } from './hand.js';
+import { recall, calm } from './wall.js';
+import { words } from './site.js';
 
 const $ = (s) => document.querySelector(s), all = (s) => [...document.querySelectorAll(s)];
 $('#defs').innerHTML = DEFS;
 
-// ---------- words ----------
-let lang = firstLang(), picked = null;
-const back = recall('seen', false); let near = false, shown = 'en';
-const W = (k) => WORDS[lang][k];
-function speakIn(l) {
-  lang = l; string(l); all('[data-k]').forEach((e) => { e.textContent = W(e.dataset.k); });
-  if (back) $('#skip').textContent = W('back');
-  try { localStorage.setItem('viva-lang', l); } catch { /* private window */ }
-  if (picked) tell(); why?.(W('why')); kept();
-}
-const string = beads($('#langs'), (l) => { if (l === lang) return; speakIn(l); her.yes(); her.push(60); });
-
 // ---------- the three windows ----------
 const svgs = all('#wins svg'), buttons = all('#wins button');
-const spring = (o, to, dt, k = 60, d = 7) => { o.v += ((to - o.x) * k - o.v * d) * dt; o.x += o.v * dt; return o.x; };
 const worlds = [];
-let why = null;
+let why = null, picked = null;
 
 /** 1. A wheel you can turn: the sun, and what it does. */
 {
@@ -66,31 +56,15 @@ let why = null;
 
 /** 3. A wrong idea, running: more rain, drier shirt. */
 {
-  const s = svgs[2], run = SCENES.drying(arch(s, C.turmeric, true)), g = el('g', {}, s), A = { x: 76, y: 346, R: 48 }, B = { x: 240, y: 346, R: 48 }; const c = el('g', {}, g), twist = cord(c, A, B, 1);
-  const spins = [[A, 'damp', [C.turmeric, C.lac]], [B, 'dry', ['#6d1f5e', C.turmeric]]].map(([o, i, p]) => { const w = el('g', { transform: `translate(${o.x} ${o.y})` }, g); el('circle', { r: 57, cx: 4, cy: 7, fill: 'url(#cast)' }, w); return wheel(w, o.R, p, i).spin; }), a = { x: 0.9, v: 0 };
-  worlds.push((t, dt, hot, T) => {
-    const v = clamp(spring(a, hot && t < 0.7 ? -0.25 : 0.92, dt, 30, 7.5), -1, 1); spins.forEach((e) => set(e, { transform: `rotate(${r1(v * 120)})` })); twist.forEach((e, i) => set(e, { 'stroke-dashoffset': r1((i ? 1 : -1) * v * 90) }));
-    run({ sun: -0.2, wind: 0, damp: v, spread: 0, dry: v, cool: 0 }, T, dt); return hot || Math.abs(a.v) > 0.02;
-  });
+  const idea = new Idea(svgs[2]); idea.damp.x = idea.dry.x = 0.9;
+  worlds.push((t, dt, hot, T) => idea.tick(dt, T, hot && t < 0.7 ? -0.25 : 0.92) || hot);
 }
 
 // ---------- her, at the door ----------
-const doorSvg = $('#doll'), D = [140, 44, 226, 552];
-{
-  const [x, y, w, h] = D, d = `M${x} ${y + h}V${y + w * 0.42}C${x} ${y + w * 0.12} ${x + w * 0.3} ${y + w * 0.12} ${x + w / 2} ${y - 6} ${x + w * 0.7} ${y + w * 0.12} ${x + w} ${y + w * 0.12} ${x + w} ${y + w * 0.42}V${y + h}`, g = el('g', { class: 'frame' }, doorSvg);
-  el('path', { d, fill: 'none', stroke: C.lime, 'stroke-width': 30, 'stroke-linejoin': 'round' }, g); el('path', { d, fill: 'none', stroke: C.green, 'stroke-width': 13, 'stroke-dasharray': '0.1 20', 'stroke-linecap': 'round' }, g); el('path', { d, fill: 'none', stroke: C.ink, 'stroke-width': 4 }, g);
-}
-const her = new Doll(doorSvg, { x: 200, y: 592, scale: 1.02 }), curtain = new Curtain($('#curtain'));
-curtain.reset(1024);
+const small = matchMedia('(max-width:899px) and (orientation:portrait)');
+const door = new Doorway($('.door'), { scale: 1.02, small: () => small.matches }), { doll: her, curtain } = door; small.addEventListener('change', () => door.place());
 const keepers = (n) => Array.from({ length: n }, (_, i) => i * 7);
 $('.door').addEventListener('pointerdown', (e) => { if (e.target.closest('.head')) her.push(e.clientX < innerWidth * 0.8 ? 420 : -420); });
-const small = matchMedia('(max-width:899px) and (orientation:portrait)');
-let box = 0;
-function place() {
-  const r = doorSvg.getBoundingClientRect(), phone = small.matches; doorSvg.querySelector('.frame').style.display = phone ? 'none' : ''; set(doorSvg, { viewBox: phone ? '60 170 280 440' : '0 0 420 600' }); box = r.width; if (phone || !r.width) return;
-  const k = Math.min(r.width / 420, r.height / 600), ox = (r.width - 420 * k) / 2, oy = (r.height - 600 * k) / 2; Object.assign($('#curtain').style, { left: `${ox + D[0] * k}px`, top: `${oy + (D[1] - 8) * k}px`, width: `${D[2] * k}px`, height: `${(D[3] + 8) * k}px` }); curtain.resize(D[2] * k, (D[3] + 8) * k, Math.min(2, devicePixelRatio || 1));
-}
-new ResizeObserver(place).observe($('.door')); small.addEventListener('change', place);
 
 // ---------- which window is running ----------
 let on = 0, since = 0, held = 0;
@@ -100,7 +74,7 @@ function show(i, byHand = false) {
   buttons.forEach((b, k) => b.classList.toggle('on', k === i)); curtain.keep(keepers(beadsLeft[i])); point();
 }
 function point() {
-  if (small.matches) return; const w = svgs[on].getBoundingClientRect(), m = doorSvg.getScreenCTM(); if (!m) return;
+  if (small.matches) return; const w = svgs[on].getBoundingClientRect(), m = door.svg.getScreenCTM(); if (!m) return;
   const p = new DOMPoint(w.left + w.width / 2, w.top + w.height * 0.5).matrixTransform(m.inverse()); her.lookAt([p.x, p.y]); her.point([p.x, p.y]);
 }
 buttons.forEach((b, i) => { b.addEventListener('click', () => { show(i, true); since = 0; slide(i); }); b.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') show(i, true); }); b.addEventListener('focus', () => { if (b.matches(':focus-visible')) show(i, true); }); });
@@ -132,39 +106,29 @@ function swing(dt) {
   riders.forEach((r) => { set(r.g, { transform: `translate(${r.x} 64) rotate(${r1(calm ? 0 : a)})` }); while (r.n < n) { const i = r.n % 5, x = Math.floor(r.n / 5) * 62; el('path', { d: i < 4 ? `M${x + i * 11} 0v32` : `M${x - 7} 26L${x + 40} 6`, stroke: C.turmeric, 'stroke-width': 6, 'stroke-linecap': 'round' }, r.tally); r.n++; } });
 }
 
-// ---------- the picture you leave with, in your own language ----------
-async function kept() {
-  if (!near || shown === lang) return; const l = shown = lang, img = $('#kept');
-  try {
-    if (l === 'en') { img.src = 'start/keepsake.webp'; return; }
-    const [{ keepsake }, { MACHINES }, r] = await Promise.all([import('./keepsake.js'), import('./machines.js'), fetch(`data/${l}.json`)]), t = (await r.json()).machines.drying, m = MACHINES.drying;
-    const pic = await keepsake({ machine: 'drying', cords: m.links.map((k) => (k.from === 'damp' ? 'fixed' : 'held')), names: Object.fromEntries(m.wheels.map((w) => [w, t[`${w}.n`]])), title: t.ask, words: WORDS[l] }); if (l === lang) img.src = URL.createObjectURL(pic);
-  } catch (e) { console.warn(e); }                     // the English picture stays
-}
-new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { near = true; o.disconnect(); kept(); } }, { rootMargin: '500px' }).observe($('#leave'));
+// ---------- three doors to the other pages ----------
+all('#rooms a').forEach((a, i) => {
+  const run = ROOMS[i](a.querySelector('svg')); let hot = false; const over = (on) => () => { hot = on; };
+  a.addEventListener('pointerenter', over(true)); a.addEventListener('pointerleave', over(false)); a.addEventListener('focus', over(true)); a.addEventListener('blur', over(false));
+  live(a, (dt, t) => run(t, dt, hot || (small.matches && (t + i * 1.6) % 4.8 < 1.6)), { quiet: true });
+});
 
-// ---------- the clock ----------
-const seen = new Map(); const eye = new IntersectionObserver((es) => es.forEach((e) => { seen.set(e.target, e.isIntersecting); }));
-[$('#wins'), $('.her'), swings].forEach((e) => eye.observe(e));
-let then = performance.now(), T = 0; const still = [false, false, false];
-function frame(now) {
-  requestAnimationFrame(frame); const dt = Math.min(0.033, (now - then) / 1000); then = now; T += dt;
-  if (seen.get($('#wins')) !== false) {
-    since += dt; if (held > 0) held -= dt; else if (since > PAUSE[on]) { const n = (on + 1) % 3; if (!small.matches || scrollY < 200) { show(n); slide(n); } else since = 0; }
-    worlds.forEach((f, i) => { const hot = i === on; if (hot || !still[i]) still[i] = !f(since, dt, hot, T); });
-  }
-  if (seen.get($('.her')) !== false) { her.tick(dt, T); if (!small.matches) curtain.tick(dt, T, calm); }
-  if (seen.get(swings)) swing(dt);
-}
-speakIn(lang); place(); buttons[0].classList.add('on');
-if (calm) { worlds.forEach((f) => { for (let i = 0; i < 90; i++) f(9, 0.033, false, 3); }); her.tick(0.016, 0); curtain.tick(0.016, 0, true); swing(0); buttons.forEach((b) => b.classList.add('on')); all('#picks button').forEach((b) => b.addEventListener('click', () => { for (let i = 0; i < 500; i++) swing(0.033); })); }
-else { requestAnimationFrame(frame); setTimeout(point, 300); }
+// ---------- words ----------
+let W = null; const back = recall('seen', false);
+words({ said: (l, w) => { if (W) { her.yes(); her.push(60); } W = w; if (back) $('#skip').textContent = W('back'); if (picked) tell(); why(W('why')); } });
 document.fonts?.ready.then(() => why(W('why')));
 
+// ---------- the clock ----------
+buttons[0].classList.add('on'); live($('.her'), (dt, t) => door.tick(dt, t)); const swinging = live(swings, swing);
+if (calm) { worlds.forEach((f) => { for (let i = 0; i < 90; i++) f(9, 0.033, false, 3); }); buttons.forEach((b) => b.classList.add('on')); all('#picks button').forEach((b) => b.addEventListener('click', () => { for (let i = 0; i < 4; i++) swinging(); })); }
+else {
+  const still = [false, false, false]; setTimeout(point, 300);
+  live($('#wins'), (dt, t) => {
+    since += dt; if (held > 0) held -= dt; else if (since > PAUSE[on]) { const n = (on + 1) % 3; if (!small.matches || scrollY < 200) { show(n); slide(n); } else since = 0; }
+    worlds.forEach((f, i) => { const hot = i === on; if (hot || !still[i]) still[i] = !f(since, dt, hot, t); });
+  });
+}
+
 // ---------- in ----------
-const enter = () => { remember('seen', true); };
-all('a[href^="play"]').forEach((a) => a.addEventListener('click', enter));
 addEventListener('keydown', (e) => { if (e.repeat || e.metaKey || e.ctrlKey || e.altKey) return; if (e.key === 'Escape' || (e.key === 'Enter' && !e.target.closest?.('a,button,input'))) { e.preventDefault(); $('#go').click(); } });
-new IntersectionObserver((es) => $('.thumb').classList.toggle('away', es[0].isIntersecting)).observe($('#last .go'));
-addEventListener('pageshow', (e) => { if (e.persisted) { then = performance.now(); } });
-requestIdleCallback?.(() => { for (const h of ['play.html', `data/${lang}.json`, 'src/app.js']) { const k = document.createElement('link'); k.rel = 'prefetch'; k.href = h; document.head.append(k); } });
+requestIdleCallback?.(() => { for (const h of ['play.html', `data/${document.documentElement.lang}.json`, 'src/app.js']) { const k = document.createElement('link'); k.rel = 'prefetch'; k.href = h; document.head.append(k); } });

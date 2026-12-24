@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>document.documentElement.classList.add('js')</script>
+<title>What you get: Viva Machine</title>
+<meta name="description" content="You got it right. Do you know why? Six everyday machines, eleven languages, and a picture built from your own answers.">
+<meta name="theme-color" content="#2f54bd">
+<meta property="og:title" content="What you get: Viva Machine">
+<meta property="og:description" content="You got it right. Do you know why? Six everyday machines, eleven languages, and a picture built from your own answers.">
+<meta property="og:image" content="https://amogh-code.github.io/viva-machine/pictures/machine.jpg">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="product.css">
+<link rel="modulepreload" href="src/product.js"><link rel="modulepreload" href="src/site.js"><link rel="modulepreload" href="src/words.js"><link rel="modulepreload" href="src/page-words.js"><link rel="modulepreload" href="src/doll.js">
+</head>
+<body class="product">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs id="defs"></defs></svg>
+<header id="string">
+  <a class="home" href="./">Viva Machine</a>
+  <div id="langs" role="radiogroup" aria-label="Language"></div>
+  <nav id="tags" aria-label="Pages">
+    <a href="product.html" data-k="nav.p" aria-current="page">Product</a>
+    <a href="about.html" data-k="nav.a">About</a>
+    <a href="made.html" data-k="nav.m">How it's made</a>
+    <a class="in" href="play.html" data-k="start">Start</a>
+  </nav>
+</header>
+<main>
+  <section id="problem">
+    <h1 data-k="p.h">You got it right. Do you know why?</h1>
+    <div class="hang"><div id="sheet"><p data-k="ask.drying">How do wet clothes dry?</p><ol id="lines" aria-live="polite"><li data-k="p.1">By evaporation.</li></ol><svg id="tick" viewBox="0 0 130 120" aria-hidden="true"><path d="M16 66l32 36L114 16"/></svg></div></div>
+    <div class="asker"><svg id="she" viewBox="60 150 290 450" aria-hidden="true"></svg></div>
+    <div class="press"><button class="chip red go" id="whys" type="button" data-touch data-k="why">Why?</button><p id="end" data-k="p.end" hidden>This is where she starts.</p></div>
+  </section>
+
+  <section id="steps">
+    <h2 data-k="p.do">What you do</h2>
+    <ol>
+      <li class="on"><button type="button"><svg viewBox="-30 -30 60 60" aria-hidden="true"></svg><span><b data-k="s1">Turn a wheel</b><i data-k="p.s1">Watch the window change.</i></span></button><picture><source media="(max-width:899px) and (orientation:portrait)" srcset="shots/en/move-p.webp" width="585" height="1266"><img src="shots/en/move.webp" width="1280" height="800" loading="lazy" decoding="async" alt="The machine with the sun wheel turned up: the shirt in the window dries."></picture></li>
+      <li><button type="button"><svg viewBox="-30 -30 60 60" aria-hidden="true"></svg><span><b data-k="s2">Say why</b><i data-k="p.s2">Tap it, type it or say it aloud.</i></span></button><picture><source media="(max-width:899px) and (orientation:portrait)" srcset="shots/en/why-p.webp" width="585" height="1266"><img src="shots/en/why.webp" width="1280" height="800" loading="lazy" decoding="async" alt="The examiner asks why, with answers to tap and a place to type or speak."></picture></li>
+      <li><button type="button"><svg viewBox="-30 -30 60 60" aria-hidden="true"></svg><span><b data-k="s3">See your idea run</b><i data-k="p.s3">If it is wrong, the window shows you.</i></span></button><picture><source media="(max-width:899px) and (orientation:portrait)" srcset="shots/en/run-p.webp" width="585" height="1266"><img src="shots/en/run.webp" width="1280" height="800" loading="lazy" decoding="async" alt="A wrong idea running: more damp air, and the shirt dries faster in the rain."></picture></li>
+    </ol>
+  </section>
+
+  <section id="six">
+    <h2 data-k="p.in">Six machines. Pick one.</h2>
+    <div class="shelf" id="shelf"></div>
+  </section>
+
+  <section id="tongues">
+    <h2 data-k="p.lang">One question, eleven languages.</h2>
+    <p data-k="p.tap">Press a bead to hear her.</p>
+    <div id="says"></div>
+  </section>
+
+  <section id="keep">
+    <img id="kept" src="start/keepsake.webp" width="720" height="960" loading="lazy" decoding="async" alt="A picture of a finished machine: wheels for sun, wind, damp air and spread, joined by cords to drying and cooling. One cord is red, marked: I had this backwards.">
+    <div><p class="k" data-k="get.k">You leave with</p><h2 data-k="get">A machine built from your own answers.</h2></div>
+  </section>
+
+  <section id="last">
+    <h2 data-k="last">You know it. Can you say why?</h2>
+    <a class="chip main go" href="play.html" data-touch data-k="start">Start</a>
+    <ul class="facts"><li data-k="f1">5 minutes a machine</li><li data-k="f2">Phone or laptop</li><li data-k="f3">11 languages</li></ul>
+  </section>
+</main>
+<div class="thumb"><a class="chip main go" href="play.html" data-touch data-k="start">Start</a><button id="menu" type="button" aria-expanded="false" aria-controls="tags" aria-label="Pages"><svg viewBox="-34 -34 68 68" aria-hidden="true"><g class="turn"><circle r="31" fill="#c5162e" stroke="#18205a" stroke-width="4"/><circle r="26" fill="none" stroke="#f6bd12" stroke-width="3" stroke-dasharray="1 9.200" stroke-linecap="round"/><circle cy="-30" r="5" fill="#f4efdf" stroke="#18205a" stroke-width="2.500"/></g><circle r="19" fill="#fff4d6" stroke="#18205a" stroke-width="3"/><path d="M-9-6.500H9M-9 0H9M-9 6.500H9" stroke="#18205a" stroke-width="3.600" stroke-linecap="round"/></svg></button></div>
+<noscript><p class="nojs">The machines need JavaScript.</p></noscript>
+<script type="module" src="src/product.js"></script>
+<script src="https://amogh-code.github.io/signature.js" data-ink="light" defer></script>
+</body>
+</html>

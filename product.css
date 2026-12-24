@@ -1,0 +1,64 @@
+main{overflow-x:clip}
+main>section{max-width:1240px;margin:0 auto;padding:clamp(50px,10svh,110px) clamp(20px,3.4vw,44px)}
+
+/* ---------- a right answer, hung up to dry ---------- */
+#problem{position:relative;max-width:1440px;height:calc(100svh - 96px);min-height:520px;max-height:860px;padding-top:0;padding-bottom:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(380px,40vw) minmax(150px,17vw);grid-template-rows:minmax(0,1fr) auto minmax(70px,.7fr);column-gap:clamp(14px,2.4vw,40px);align-items:center;overflow:hidden;overflow:clip;overflow-clip-margin:0}
+#problem h1{font-size:clamp(36px,min(5vw,10svh),82px);align-self:end}#problem h1:not(:lang(en)){font-size:clamp(30px,min(3.7vw,7.4svh),60px)}#problem:lang(ta) h1,#problem:lang(ml) h1{font-size:clamp(28px,min(3.1vw,6.4svh),50px)}
+.hang::before{content:"";position:absolute;left:-100vw;width:300vw;height:8px;margin-top:-26px;background:repeating-linear-gradient(100deg,var(--ivory) 0 5px,#a8782f 5px 7px);border-radius:4px;box-shadow:0 5px 5px rgba(8,12,52,.25)}
+.hang{position:relative;grid-column:2;grid-row:1/4;align-self:start;height:100%;padding-top:clamp(20px,6svh,64px)}
+#sheet{position:relative;transform-origin:50% -80px;background:linear-gradient(90deg,transparent var(--m),#e59aa6 var(--m) calc(var(--m) + 3px),transparent 0),linear-gradient(var(--ivory) 70px,transparent 0),repeating-linear-gradient(transparent 0 45px,#b9c4e6 45px 47px) 0 var(--l),var(--ivory);--m:46px;--l:35px;color:var(--ink);border:3.5px solid var(--ink);border-radius:5px;padding:34px 26px 30px 66px;min-height:min(500px,62svh);box-shadow:0 12px 26px rgba(8,12,52,.4);will-change:transform}
+#sheet::before,#sheet::after{content:"";position:absolute;top:-34px;width:20px;height:50px;border:3px solid var(--ink);border-radius:5px;background:linear-gradient(90deg,var(--turmeric) 44%,var(--ink) 44% 58%,var(--turmeric) 58%)}#sheet::before{left:21%}#sheet::after{right:21%}
+#sheet>p{font-weight:800;font-size:clamp(20px,1.8vw,26px);line-height:1.2;min-height:50px}
+#sheet ol{list-style:none;padding:0;position:relative}
+#sheet li{font-weight:600;font-size:clamp(20px,1.75vw,26px);line-height:1.25;min-height:47px;padding-top:15px}#sheet li b{color:var(--lac);font-weight:800;margin-right:.5em}#sheet li.new{animation:in .45s var(--spring)}
+#tick{position:absolute;right:18px;top:54px;width:128px;overflow:visible;z-index:2}#tick path{fill:none;stroke:var(--green);stroke-width:21;stroke-linecap:round;stroke-linejoin:round}#tick.loose path{animation:shake .5s infinite;transform-origin:50% 0}
+@keyframes shake{25%{transform:rotate(5deg)}75%{transform:rotate(-5deg)}}
+.asker{grid-column:3;grid-row:1/4;height:100%;min-height:0;align-self:end}.asker svg{display:block;width:100%;height:100%;overflow:visible}
+.press{position:relative;align-self:start;padding-top:26px;min-height:120px}.press .go{transition:transform var(--spring-time) var(--spring),opacity .3s;animation:none}
+.press .spent{opacity:0;transform:scale(.6);pointer-events:none}
+#end{position:absolute;top:26px;left:0;right:0;font-weight:800;font-size:clamp(24px,2.7vw,42px);line-height:1.15;color:var(--turmeric);animation:in var(--spring-time) var(--spring)}#end[hidden]{display:none}
+
+/* ---------- real pictures ---------- */
+#steps{max-width:1360px}#steps ol{list-style:none;padding:0;display:grid;grid-template-columns:minmax(250px,1fr) minmax(0,2.7fr);grid-template-rows:repeat(3,1fr);column-gap:clamp(20px,3vw,48px);margin-top:30px;position:relative}
+#steps li{display:contents}#steps button{grid-column:1;display:flex;gap:18px;align-items:center;background:none;border:0;padding:0;text-align:left;cursor:pointer;position:relative;opacity:.62;transition:opacity .25s}#steps li.on button,#steps button:hover{opacity:1}
+#steps button svg{flex:none;width:92px;overflow:visible;position:relative;z-index:1}#steps li+li button::before{content:"";position:absolute;left:31px;bottom:50%;width:30px;height:100%;border:solid var(--ivory);border-width:0 5px}
+#steps b{display:block;font-weight:800;font-size:clamp(22px,2vw,32px);line-height:1.15}#steps i{font-style:normal;font-weight:600;font-size:clamp(16px,1.25vw,19px);display:block;margin-top:4px;line-height:1.25}#steps li.on b{color:var(--turmeric)}
+#steps picture{grid-column:2;grid-row:1/4;opacity:0;transform:translateY(26px) rotate(1.4deg);transition:transform var(--spring-time) var(--spring),opacity .22s;pointer-events:none}#steps li.on picture{opacity:1;transform:none;z-index:1}
+#steps img{display:block;width:100%;height:auto;aspect-ratio:1280/800;border:4px solid var(--ink);border-radius:20px;box-shadow:0 0 0 9px var(--lime),0 18px 40px 6px rgba(8,12,52,.5);background:var(--wall)}
+
+/* ---------- six ways in ---------- */
+#six h2,#tongues{text-align:center}
+.shelf{display:grid;grid-template-columns:repeat(3,minmax(0,330px));justify-content:center;gap:clamp(16px,3.4vw,54px);padding-top:46px}
+.shelf a{color:var(--ivory);text-decoration:none;text-align:center;font-weight:800;font-size:clamp(17px,1.7vw,25px);line-height:1.2;transition:transform var(--spring-time) var(--spring);border-radius:20px}.shelf a:hover{transform:translateY(-8px) rotate(-.6deg);color:var(--turmeric)}
+.shelf svg{width:100%;display:block;overflow:visible;margin-bottom:12px}.shelf .garland{display:none}.shelf .done .garland{display:block}
+
+/* ---------- one word, eleven times ---------- */
+#tongues p{font-weight:600;font-size:clamp(17px,1.5vw,22px);margin-top:10px}
+#says{display:flex;flex-wrap:wrap;justify-content:center;gap:clamp(18px,2vw,26px) clamp(8px,1vw,16px);margin-top:38px;position:relative}
+#says button{position:relative;min-width:clamp(140px,13.4vw,178px);min-height:clamp(92px,8.6vw,112px);border:3px solid var(--ink);border-radius:50%;cursor:pointer;color:var(--ivory);padding:8px 26px 2px;background:radial-gradient(ellipse at 34% 22%,rgba(255,255,255,.62) 0 5%,rgba(255,255,255,.12) 17%,transparent 44%),var(--c);box-shadow:0 6px 0 var(--ink);transition:transform var(--spring-time) var(--spring),box-shadow .15s;display:grid;align-content:center}
+#says button::before,#says button::after{content:"";position:absolute;top:50%;width:clamp(9px,1.05vw,17px);height:4px;background:var(--lime)}#says button::before{right:100%}#says button::after{left:100%}
+#says .pale{color:var(--ink)}#says b{font-weight:800;font-size:clamp(19px,2vw,28px);line-height:1.2}#says small{font-size:15px;font-weight:600}
+#says button:hover{transform:translateY(-4px)}#says .on{transform:translateY(6px) scale(1.06);box-shadow:0 0 0 7px var(--ivory);animation:sing .32s infinite alternate}#says .bad{opacity:.6}
+@keyframes sing{to{box-shadow:0 0 0 15px rgba(255,244,214,.35)}}
+
+/* ---------- what stays ---------- */
+#keep{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1fr);gap:clamp(20px,5vw,80px);align-items:center;max-width:1120px}
+#kept{width:100%;height:auto;border:14px solid var(--ivory);border-radius:8px;transform:rotate(-2.4deg);box-shadow:0 16px 40px rgba(8,12,52,.5);transition:transform var(--spring-time) var(--spring);background:var(--wall)}#kept:hover{transform:rotate(0) scale(1.02)}
+
+@media (max-height:500px) and (orientation:landscape){#problem{min-height:330px;height:auto;grid-template-columns:minmax(0,1fr) minmax(300px,44vw) 110px;grid-template-rows:auto auto 1fr}#problem h1,#problem h1:not(:lang(en)),#problem:lang(ta) h1,#problem:lang(ml) h1{font-size:25px;padding-top:26px}#problem:not(:lang(en)) h1{font-size:21px}.press{padding-top:12px}.press .go{min-height:50px;font-size:21px;padding:7px 26px 4px}#end{top:12px;font-size:20px}#sheet{min-height:270px}#sheet li,#sheet>p{font-size:18px}#tick{width:84px;top:46px}.hang{padding:24px 0 40px}}
+
+@media (max-width:899px) and (orientation:portrait){
+main>section{padding:46px 20px}
+#problem{height:auto;max-height:none;min-height:0;grid-template-columns:minmax(0,1fr) 100px;grid-template-rows:auto auto auto;padding:4px 20px 0;column-gap:8px;overflow:visible}
+#problem h1,#problem h1:not(:lang(en)){grid-column:1/3;font-size:clamp(31px,9.4vw,64px)}#problem h1:not(:lang(en)){font-size:clamp(25px,7.2vw,48px)}#problem:lang(ta) h1,#problem:lang(ml) h1{font-size:clamp(23px,6.4vw,42px)}
+.hang{grid-column:1/3;grid-row:2;height:auto;padding:46px 0 0}#sheet{padding:24px 14px 10px 46px;--m:32px;--l:15px;min-height:290px;max-width:620px;margin:0 auto}#sheet>p{min-height:44px;font-size:clamp(18px,5vw,25px)}
+#sheet li{font-size:clamp(17px,4.7vw,24px)}#tick{width:92px;right:8px;top:52px}
+.asker{grid-column:2;grid-row:3;height:150px;margin-top:6px;align-self:start}.press{grid-column:1;grid-row:3;align-self:center;padding:0;min-height:90px;display:grid;align-items:center;width:100%}.press .go{width:100%;max-width:none;min-height:66px;padding:12px 14px 9px;font-size:clamp(20px,6.4vw,34px)}#end{top:auto;font-size:clamp(20px,6vw,38px)}
+#steps{padding-left:0;padding-right:0}#steps h2{padding:0 20px}#steps ol{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:14px 14vw 20px;margin-top:8px;overscroll-behavior-x:contain}#steps ol::-webkit-scrollbar{display:none}
+#steps li{display:flex;flex-direction:column;flex:0 0 72vw;scroll-snap-align:center;gap:16px}#steps button{opacity:1;gap:14px;min-height:84px;align-items:flex-start}#steps button svg{width:66px}#steps li+li button::before{display:none}#steps b{font-size:clamp(21px,5.8vw,34px)}#steps i{font-size:clamp(16px,4.2vw,22px)}
+#steps picture,#steps li.on picture{opacity:1;transform:none}#steps img{aspect-ratio:585/1266;border-radius:26px;box-shadow:0 0 0 6px var(--lime),0 12px 26px 4px rgba(8,12,52,.45)}#steps li:not(.on) picture{transform:scale(.95)}
+.shelf{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 18px;padding-top:26px}.shelf a:lang(ml),.shelf a:lang(ta){font-size:clamp(13px,3.8vw,22px)}
+#says{margin-top:26px;gap:16px 8px}#says button{min-width:calc(50% - 6px)}
+#keep{grid-template-columns:minmax(0,1fr);gap:24px}#keep>div{order:-1}#kept{width:88%;margin:0 auto;display:block}
+}
+@media (min-width:600px) and (max-width:899px) and (orientation:portrait){#steps li{flex-basis:46vw}#steps ol{padding:14px 27vw 20px}.shelf{grid-template-columns:repeat(3,minmax(0,1fr))}#says button{min-width:calc(25% - 8px)}#keep{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}#keep>div{order:0}}

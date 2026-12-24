@@ -50,7 +50,7 @@ now-you-know{display:block;max-width:720px;margin:0 auto;padding:0 20px 120px;fo
 .tall #chips.list{display:grid;grid-template-columns:minmax(0,1fr);gap:6px}.tall #chips.list .chip{max-width:none;min-height:39px;font-size:13.8px;line-height:1.1;padding:4px 13px 2px;border-radius:16px}
 .tall #speak{justify-self:end}.tall #mic{min-height:40px;padding-right:14px}.tall #type input{min-height:40px;width:9.5em}
 .tall #left span{display:none}.tall #left b{font-size:19px}.tall[data-mode=demo] #hands{align-content:end;padding-bottom:4px}
-@media (max-width:760px){#cords{padding-top:44px}#shelf{grid-template-columns:repeat(2,minmax(0,1fr));padding:36px 16px 60px;gap:26px 16px}}
+@media (max-width:760px){#cords{padding:44px 12px 10px;gap:2px}#shelf{grid-template-columns:repeat(2,minmax(0,1fr));padding:36px 16px 60px;gap:26px 16px}}
 @media (max-height:800px) and (min-width:1000px){body:not(.tall) #hands{height:78px;grid-template-columns:auto auto;justify-content:center;column-gap:22px;padding-top:4px}body:not(.tall) #talk{height:clamp(78px,13svh,104px)}body:not(.tall) #hands{padding-left:60px;padding-right:10px}body:not(.tall) #chips{flex-wrap:nowrap}body:not(.tall) #chips .chip{padding:6px 16px 4px}body:not(.tall) #chips.four .chip:last-child{flex:none;padding:6px 0 4px}body:not(.tall) #type input{width:9em}body:not(.tall) #mic,body:not(.tall) #type input{min-height:52px}}
 @media (max-height:500px) and (orientation:landscape){
 body:not(.tall) #play{min-height:320px;padding:6px 0 4px}body:not(.tall) #langs button{flex:0 0 27px;height:27px;font-size:13px;border-width:2px}
@@ -79,10 +79,10 @@ body:not(.tall) #chips.list .chip{font-size:11.5px;line-height:1.05}body:not(.ta
 .chip kbd{display:none;border-width:2px;border-bottom-width:3px;font-size:13px;padding:.3em .45em .12em;margin:0 -4px 0 4px;opacity:.6;border-radius:6px}#bell kbd{font-size:13px;opacity:.75;margin:0}
 @media (hover:hover) and (pointer:fine) and (min-height:501px){.chip kbd{display:inline-block}#chips.four .chip:last-child{width:auto;padding:8px 16px 6px}.chip:hover kbd{opacity:1}}
 @media (hover:none),(pointer:coarse){#bell kbd{display:none}}
-.how,#all{text-align:center;padding:0 20px 40px}#all{font-weight:800;font-size:clamp(24px,3vw,40px);color:var(--turmeric);padding-bottom:16px;margin-top:-30px}
+.pages .chip{animation:none}.pages{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;padding:0 20px 60px}#all{text-align:center;padding:0 20px 40px}#all{font-weight:800;font-size:clamp(24px,3vw,40px);color:var(--turmeric);padding-bottom:16px;margin-top:-30px}
 #shelf .garland{display:none}#shelf .done .garland{display:block}
 
 @media (max-width:760px) and (orientation:portrait){#top{display:grid;grid-template-columns:minmax(0,1fr) 56px;align-items:center}#bell{position:static;padding:0;justify-content:center;width:50px;min-height:48px}#bell span{display:none}
 .tall #speak{width:100%;max-width:560px;justify-self:center;justify-content:flex-end;padding-left:44px}.tall #type{flex:0 1 auto;min-width:0}.tall #mic{min-height:46px;min-width:118px;justify-content:center}.tall #type input{min-height:46px;font-size:16px;width:100%;max-width:none}}
 @media (max-width:1180px) and (min-width:761px),(max-height:500px){#bell span,#bell kbd{display:none}#bell{right:10px;top:0;min-height:40px}}
-@media (max-height:500px) and (orientation:landscape){#bell svg{width:32px;height:32px}}
+@media (max-height:500px) and (orientation:landscape){#bell{min-height:44px}#bell svg{width:32px;height:32px}#top{position:relative;z-index:3}#top #langs{width:auto;gap:18px}#top #langs button{flex:none;width:27px}#top #langs button::after{content:"";position:absolute;inset:-10px}#top #langs button[aria-checked=true]::after{inset:-8px}}

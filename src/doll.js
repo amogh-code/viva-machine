@@ -1,6 +1,7 @@
 // A turned-wood bobble-head, the kind made in Channapatna and Thanjavur.
 // Her head sits on a spring. She talks with her mouth, listens with her head and points with a stick.
 import { el, set, clamp, lerp, r1, C } from './draw.js';
+import { calm } from './wall.js';
 
 export class Doll {
   constructor(parent, { x, y, scale = 1, student = false }) {
@@ -75,7 +76,7 @@ export class Doll {
     const o = this.open * 15, w = 15 - this.open * 3, m = this.mood * 6;
     set(this.lips, { d: `M${r1(-w)} ${r1(-280 - m)}Q0 ${r1(-283 - o * 0.35 + m * 0.6)} ${r1(w)} ${r1(-280 - m)}Q0 ${r1(-274 + o * 1.7 + m)} ${r1(-w)} ${r1(-280 - m)}Z` });
     this.blink -= dt; if (this.blink < 0) this.blink = 1.8 + Math.random() * 3.4;
-    const shut = this.blink < 0.13 ? 1 : 0;
+    const shut = !calm && this.blink < 0.13 ? 1 : 0;
     this.gaze = [0, 1].map((i) => lerp(this.gaze[i], this.look[i], 1 - Math.exp(-dt * 12)));
     this.eyes.forEach((e) => { set(e.p, { transform: `translate(${r1(this.gaze[0] * 6.5)} ${r1(this.gaze[1] * 4.5)})` }); set(e.lid, { opacity: shut }); });
     const b = -346 - this.brow * 7; this.brows.forEach((e, i) => { const d = i ? 1 : -1; set(e, { d: `M${d * 12} ${r1(b + 2)}Q${d * 26} ${r1(b - 8)} ${d * 42} ${r1(b + 4)}` }); });

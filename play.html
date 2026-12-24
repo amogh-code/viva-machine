@@ -39,10 +39,12 @@
   </section>
 
   <section id="cords" aria-hidden="true"></section>
-  <section id="shelf" aria-label="Six machines"></section>
+  <section id="shelf" class="shelf" aria-label="Six machines"></section>
 
   <p id="all" hidden></p>
-  <p class="how"><a class="more" id="how" href="how.html">How it works</a></p>
+  <nav class="pages" aria-label="More">
+    <a class="chip" href="./">Viva Machine</a><a class="chip" href="product.html" data-k="nav.p" data-touch>Product</a><a class="chip" href="about.html" data-k="nav.a" data-touch>About</a><a class="chip" href="made.html" data-k="nav.m" data-touch>How it's made</a>
+  </nav>
 
   <now-you-know>
     <p>In a pressure cooker, water stays liquid at about 120 degrees.</p>
@@ -50,7 +52,7 @@
     <p>Tell a friend: a heavier child does not swing slower. Try it with two equal swings.</p>
   </now-you-know>
 </main>
-<noscript><p class="nojs">The machines need JavaScript. <a href="how.html">How it works</a> does not.</p></noscript>
+<noscript><p class="nojs">The machines need JavaScript. <a href="made.html">How it's made</a> does not.</p></noscript>
 <p class="nojs" id="broken" hidden>This did not load. <a href="play.html">Try again</a></p>
 <script type="module" src="src/app.js" onerror="document.getElementById('broken').hidden=false;document.body.classList.remove('loading')"></script>
 <script src="https://amogh-code.github.io/signature.js" data-ink="light" defer></script>

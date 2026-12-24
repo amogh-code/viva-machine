@@ -33,7 +33,8 @@
     }
   ],
   "use": [
-    "Read the first screen, make one guess about a swing, then press Start.",
+    "Home, Product, About and How it's made hang from the string at the top. Start is on every page.",
+    "On Product, keep pressing why until a right answer runs out. Then press Start.",
     "Turn a wheel and watch the window change. The beads at the top change the language.",
     "Press explain, then answer by tapping, typing or speaking. Her voice is off until you ring the bell.",
     "Or press watch, and see her find the mistake in a made-up student.",
@@ -44,7 +45,8 @@
     "With made-up students who slip one time in ten, it knew 90.5 percent of the cords after ten questions. Random questions reached 81.8 percent.",
     "Answers are read by sound. Nine Indian scripts and Roman typing go into one alphabet of sounds, and word lists pick out the direction, the not, and the because.",
     "Speaking uses a small speech model that runs inside the browser, so your voice stays with you. There is no language model and no server.",
-    "The first version of the reader got 89 of 102 everyday answers right. The 13 it missed were then fixed."
+    "The first version of the reader got 89 of 102 everyday answers right. The 13 it missed were then fixed.",
+    "Every screenshot on the site is taken by a script that plays the real exam, in each of the eleven languages."
   ],
   "stack": [
     {

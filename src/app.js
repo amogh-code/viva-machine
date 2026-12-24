@@ -7,8 +7,8 @@ import { Curtain } from './curtain.js';
 import { Voice } from './voice.js';
 import { Ear } from './hear.js';
 import { Mic } from './ear.js';
-import { SCENES } from './scenes.js';
-import { arch, cord, wheel } from './wheel.js';
+import { Shelf } from './shelf.js';
+import { Pairs } from './pairs.js';
 import { el, set, C } from './draw.js';
 import { WORDS } from './words.js';
 import { beads, firstLang, recall, remember, calm, mouse } from './wall.js';
@@ -348,7 +348,7 @@ addEventListener('keydown', (e) => {
 // ---------- languages ----------
 async function speakIn(l) {
   await Promise.all([pack(l), pack('en')]); lang = l; try { localStorage.setItem('viva-lang', l); } catch { /* private window */ }
-  string(l); shelfWords(); micLook(); bellLook(); $('#how').textContent = W('how');
+  string(l); shelfWords(); micLook(); bellLook(); document.querySelectorAll('.pages [data-k]').forEach((a) => { a.textContent = W(a.dataset.k); });
 }
 const string = beads($('#langs'), async (l) => {
   voice.wake(); if (l === lang) return; if (fetching) $('#mic').onclick();
@@ -357,31 +357,9 @@ const string = beads($('#langs'), async (l) => {
 });
 
 // ---------- the rest of the wall ----------
-const minis = [];
-function shelf() {
-  const trim = { drying: C.lac, boat: C.green, swing: '#7a2468', sitar: C.turmeric, bulb: C.indigo, cooker: C.lac };
-  for (const id of ORDER) {
-    const b = document.createElement('button'); b.type = 'button'; b.dataset.m = id; b.dataset.touch = ''; const s = el('svg', { viewBox: '-24 -18 364 366', 'aria-hidden': 'true' });
-    const scene = SCENES[id](arch(s, trim[id])), flowers = el('g', { class: 'garland' }, s);
-    for (const [x0, x1, y0, sag] of [[-8, 158, 112, 46], [158, 324, 112, 46]]) for (let i = 0; i <= 11; i++) { const q = i / 11, y = y0 + Math.sin(q * Math.PI) * sag ; el('circle', { cx: x0 + (x1 - x0) * q, cy: y, r: 11, fill: i % 3 ? C.turmeric : C.lac, stroke: C.ink, 'stroke-width': 2.5 }, flowers); }
-    b.append(s);
-b.append(s);
-    const t = document.createElement('span'); b.append(t); b.onclick = () => { voice.wake(); setup(id); $('#play').scrollIntoView({ behavior: calm ? 'auto' : 'smooth' }); }; $('#shelf').append(b);
-    const mini = { b, t, id, scene, on: false, v: Object.fromEntries(MACHINES[id].wheels.map((w) => [w, 0])), hot: 0, go: 0 }; b.onpointerenter = () => { mini.go = 1; }; b.onpointerleave = () => { mini.go = 0; }; b.onfocus = b.onpointerenter; b.onblur = b.onpointerleave; minis.push(mini);
-  }
-  const seen = new IntersectionObserver((es) => es.forEach((e) => { minis.find((m) => m.b === e.target).on = e.isIntersecting; })); minis.forEach((m) => seen.observe(m.b));
-}
-function garlands() { const d = recall('done', {}); minis.forEach((m) => m.b.classList.toggle('done', !!d[m.id])); const all = ORDER.every((x) => d[x]); $('#all').hidden = !all; $('#all').textContent = all ? W('all') : ''; }
-function shelfWords() { garlands(); const p = packs[lang]; minis.forEach((m) => { m.t.textContent = p.machines[m.id].say; }); document.querySelectorAll('#cords span').forEach((s) => { s.textContent = p.common[s.dataset.k]; }); }
-const legend = [];
-function legends() {
-  for (const [k, sign] of [['u.together', 1], ['u.against', -1], ['u.cut', 0]]) {
-    const d = document.createElement('div'), s = el('svg', { viewBox: '0 0 300 130' }), A = { x: 58, y: 65, R: 42 }, B = { x: 242, y: 65, R: 42 }, ropes = el('g', {}, s);
-    if (sign) cord(ropes, A, B, sign); else for (const e of ['M98 65q22 6 20 34', 'M202 65q-18 4-15 26']) for (const [c, dash] of [[C.ivory, ''], ['#a8782f', '2.2 7']]) el('path', { d: e, fill: 'none', stroke: c, 'stroke-width': 8, 'stroke-dasharray': dash, 'stroke-linecap': dash ? 'butt' : 'round' }, ropes);
-    const a = [[A, [C.lac, C.turmeric]], [B, [C.green, C.turmeric]]].map(([o, p]) => wheel(el('g', { transform: `translate(${o.x} ${o.y})` }, s), o.R, p).spin);
-    const t = document.createElement('span'); t.dataset.k = k; d.append(s, t); $('#cords').append(d); legend.push({ a, sign });
-  }
-}
+const shelf = new Shelf($('#shelf'), { onPick: (id) => { voice.wake(); setup(id); $('#play').scrollIntoView({ behavior: calm ? 'auto' : 'smooth' }); } }), pairs = new Pairs($('#cords'));
+function garlands() { const all = shelf.garlands(); $('#all').hidden = !all; $('#all').textContent = all ? W('all') : ''; }
+function shelfWords() { garlands(); const p = packs[lang]; shelf.words((id) => p.machines[id].say); pairs.words((k) => p.common[k]); }
 
 // ---------- layout and the clock ----------
 function place() {
@@ -402,8 +380,7 @@ function frame(now) {
     board.tick(dt, T0); doll.level = voice.who === 'doll' ? voice.level : 0; doll.tick(dt, T0); if (pupil) { pupil.level = voice.who === 'pupil' ? voice.level : 0; pupil.lookAt([doll.x, doll.y - 250]); pupil.tick(dt, T0); }
     curtain.tick(dt, T0, calm);
   }
-  for (const m of minis) if (m.on) { m.hot += ((m.go ? 1 : 0) - m.hot) * Math.min(1, dt * 4); const M = MACHINES[m.id]; for (const w of M.wheels) if (!M.links.some((l) => l.to === w)) m.v[w] = m.hot * 0.9 * Math.sin(T0 * 1.4 + (w === M.hero ? 0 : 9)) * (w === M.hero ? 1 : 0); for (const w of M.wheels) { const L = M.links.filter((l) => l.to === w); if (L.length) m.v[w] = Math.max(-1, Math.min(1, L.reduce((s, l) => s + l.sign * m.v[l.from], 0))); } m.scene(m.v, T0, dt, {}); }
-  legend.forEach(({ a, sign }) => { const q = Math.sin(T0 * 1.1) * 80; a[0].setAttribute('transform', `rotate(${q})`); a[1].setAttribute('transform', `rotate(${q * sign})`); });
+  shelf.tick(dt, T0); pairs.tick(dt, T0);
 }
 
 // flick her head
@@ -412,7 +389,6 @@ $('#board').addEventListener('pointermove', (e) => { const p = board.toBoard(e);
 document.addEventListener('keydown', () => voice.wake(), { once: true });
 
 voice.muted = !recall('sound', false);
-legends(); shelf();
 async function boot() {
   document.body.classList.add('loading'); string(lang); bellLook();
   try { await speakIn(lang); } catch (e) { console.warn(e); string(lang); trouble(boot); return; }

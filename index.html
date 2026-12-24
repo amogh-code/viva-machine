@@ -3,26 +3,34 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<script>if(/[?&](m|go)=/.test(location.search)||location.hash)location.replace('play.html'+location.search+location.hash)</script>
+<script>if(/[?&](m|go)=/.test(location.search)||location.hash)location.replace('play.html'+location.search+location.hash);document.documentElement.classList.add('js')</script>
 <title>Viva Machine: an exam that keeps asking why</title>
 <meta name="description" content="A viva is an exam out loud. Explain how a thing works in one of eleven languages, and watch your own idea run as a wooden machine.">
 <meta name="theme-color" content="#2f54bd">
-<meta property="og:title" content="Viva Machine">
-<meta property="og:description" content="A viva is an exam out loud. You explain how a thing works. She keeps asking why.">
+<meta property="og:title" content="Viva Machine: an exam that keeps asking why">
+<meta property="og:description" content="A viva is an exam out loud. Explain how a thing works in one of eleven languages, and watch your own idea run as a wooden machine.">
 <meta property="og:image" content="https://amogh-code.github.io/viva-machine/pictures/machine.jpg">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="img/icon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="site.css">
 <link rel="stylesheet" href="start.css">
-<link rel="modulepreload" href="src/start.js"><link rel="modulepreload" href="src/words.js"><link rel="modulepreload" href="src/scenes.js"><link rel="modulepreload" href="src/doll.js">
+<link rel="modulepreload" href="src/start.js"><link rel="modulepreload" href="src/site.js"><link rel="modulepreload" href="src/words.js"><link rel="modulepreload" href="src/scenes.js"><link rel="modulepreload" href="src/doll.js">
 </head>
-<body class="start">
+<body class="index">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs id="defs"></defs></svg>
+<header id="string">
+  <div id="langs" role="radiogroup" aria-label="Language"></div>
+  <nav id="tags" aria-label="Pages">
+    <a href="product.html" data-k="nav.p">Product</a>
+    <a href="about.html" data-k="nav.a">About</a>
+    <a href="made.html" data-k="nav.m">How it's made</a>
+  </nav>
+</header>
 <main>
-  <header id="hero">
-    <div id="langs" role="radiogroup" aria-label="Language"></div>
+  <section id="hero">
     <div class="words">
       <p class="name">Viva Machine</p>
       <h1 data-k="lead">A viva is an exam out loud.</h1>
@@ -42,7 +50,7 @@
       <div class="row"><a class="chip main go" id="go" href="play.html" data-touch data-k="start">Start</a><span class="orkey"><span data-k="enter">or press</span> <kbd>Enter</kbd></span></div>
       <p class="skip"><a id="skip" href="play.html?go=exam" data-k="skip">Skip to the questions</a></p>
     </div>
-  </header>
+  </section>
 
   <section id="guess" aria-labelledby="gq">
     <svg id="swings" viewBox="0 0 640 520" aria-hidden="true"></svg>
@@ -58,19 +66,11 @@
     </div>
   </section>
 
-  <section id="leave">
-    <img id="kept" src="start/keepsake.webp" width="720" height="960" loading="lazy" alt="A picture of a finished machine: wheels for sun, wind, damp air and spread, joined by cords to drying and cooling. One cord is red, marked: I had this backwards.">
-    <div><p class="k" data-k="get.k">You leave with</p><h2 data-k="get">A machine built from your own answers.</h2></div>
-  </section>
-
-  <section id="trust">
-    <h2 data-k="t.h">How far to trust it</h2>
-    <div class="two">
-      <div><em data-k="t.ok">Checked</em><b>99.7%</b><p data-k="t.ok1">wrong ideas found, in made-up students</p></div>
-      <div class="no"><em data-k="t.no">Not checked</em><p data-k="t.no1">No real student has tried it yet. No native speaker has checked the ten Indian languages.</p></div>
-    </div>
-    <a class="more" href="how.html" data-k="how">How it works</a>
-  </section>
+  <nav id="rooms" aria-label="More">
+    <a href="product.html" data-touch><svg viewBox="-30 -20 376 366" aria-hidden="true"></svg><b data-k="nav.p">Product</b></a>
+    <a href="about.html" data-touch><svg viewBox="-30 -20 376 366" aria-hidden="true"></svg><b data-k="nav.a">About</b></a>
+    <a href="made.html" data-touch><svg viewBox="-30 -20 376 366" aria-hidden="true"></svg><b data-k="nav.m">How it's made</b></a>
+  </nav>
 
   <section id="last">
     <h2 data-k="last">You know it. Can you say why?</h2>
@@ -78,8 +78,8 @@
     <ul class="facts"><li data-k="f1">5 minutes a machine</li><li data-k="f2">Phone or laptop</li><li data-k="f3">11 languages</li></ul>
   </section>
 </main>
-<div class="thumb"><a class="chip main go" href="play.html" data-touch data-k="start">Start</a></div>
-<noscript><p class="nojs">The machines need JavaScript. <a href="how.html">How it works</a> does not.</p></noscript>
+<div class="thumb"><a class="chip main go" href="play.html" data-touch data-k="start">Start</a><button id="menu" type="button" aria-expanded="false" aria-controls="tags" aria-label="Pages"><svg viewBox="-34 -34 68 68" aria-hidden="true"><g class="turn"><circle r="31" fill="#c5162e" stroke="#18205a" stroke-width="4"/><circle r="26" fill="none" stroke="#f6bd12" stroke-width="3" stroke-dasharray="1 9.200" stroke-linecap="round"/><circle cy="-30" r="5" fill="#f4efdf" stroke="#18205a" stroke-width="2.500"/></g><circle r="19" fill="#fff4d6" stroke="#18205a" stroke-width="3"/><path d="M-9-6.500H9M-9 0H9M-9 6.500H9" stroke="#18205a" stroke-width="3.600" stroke-linecap="round"/></svg></button></div>
+<noscript><p class="nojs">The machines need JavaScript.</p></noscript>
 <script type="module" src="src/start.js"></script>
 <script src="https://amogh-code.github.io/signature.js" data-ink="light" defer></script>
 </body>

@@ -4,7 +4,7 @@
 
 A spoken exam that keeps asking why, in ten Indian languages and English. A wooden doll asks how something everyday works. Each answer you give is strung up as a machine of lacquered wheels and cotton cords. If your idea is wrong she runs your machine, and you see a world where wet weather dries clothes faster.
 
-![The first screen](pictures/start.jpg)
+![Home](pictures/start.jpg)
 
 | Cord | Means |
 |---|---|
@@ -16,9 +16,11 @@ Six machines: drying clothes, a loaded boat, a swing, a sitar string, a bulb, a 
 
 | Page | What it is |
 |---|---|
-| `index.html` | the start page: what a viva is, our take, three small windows that run, one guess |
+| `index.html` | Home: what a viva is, our take, three small windows that run, one guess |
+| `product.html` | what you do and what you get, with real screenshots in each of the eleven languages |
+| `about.html` | why it exists, our take, what it cannot do |
+| `made.html` | the method taken apart so you can poke it, what was checked, what we chose and what it cost. English only |
 | `play.html` | the machine itself. `?m=swing` picks a machine, `?go=exam` starts the questions, `?l=ta` picks a language |
-| `how.html` | the method, taken apart so you can poke it, what has been checked and what has not |
 
 On a laptop: 1 to 4 choose, Enter goes on, S speaks, T types, M turns her voice on, Escape leaves. On a phone everything sits under the thumb. Her voice is off until you ring the bell.
 
@@ -40,6 +42,8 @@ There is no language model in it, and nothing is sent to a server.
 node tools/build-content.mjs     # content/*.txt -> data/*.json, stops if any phrase is missing
 node --test test/*.test.mjs      # 23 tests
 node tools/simulate.mjs 40       # question choice against random questions
+node test/pages.mjs [address]    # every page, button and toy at seven screen sizes, by mouse, touch and keyboard
+node tools/pictures.mjs          # plays the exam and retakes the screenshots
 ```
 
 | Check | Result |

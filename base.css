@@ -41,7 +41,7 @@ button,input{font:inherit;color:inherit}
 .chip.picked{background:var(--turmeric)}.chip.main{background:var(--turmeric)}.chip.red{background:var(--lac);color:#fff}
 
 .more{display:inline-block;color:var(--ivory);font-weight:700;padding:12px 10px;text-underline-offset:4px;text-decoration-thickness:2px}.more:hover{color:var(--turmeric)}
-a.chip{text-decoration:none;width:max-content;animation:none}
+a.chip{text-decoration:none;width:max-content;max-width:min(27em,100%);animation:none}
 .go{min-height:70px;padding:12px 44px 9px;font-size:clamp(26px,2.2vw,34px);font-weight:800;border-radius:40px;justify-content:center}
 kbd{font:700 .86em/1 Toy,sans-serif;display:inline-block;border:2px solid currentColor;border-bottom-width:4px;border-radius:8px;padding:.32em .6em .2em;margin-left:.3em}
 .nojs{position:fixed;inset:auto 16px 90px;z-index:9;background:var(--ivory);color:var(--ink);border:3px solid var(--ink);border-radius:20px;padding:16px 20px;font-weight:600}

@@ -16,6 +16,8 @@ export function firstLang() {
   return (navigator.languages ?? [navigator.language]).map((x) => x.slice(0, 2)).find((x) => x !== 'en' && LANGS.includes(x)) ?? 'en';
 }
 
+export function keepLang(l) { try { localStorage.setItem('viva-lang', l); } catch { /* private window */ } }
+
 /** The string of beads at the top. On a phone it slides under the thumb. */
 export function beads(box, pick) {
   for (const l of LANGS) {

@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>document.documentElement.classList.add('js')</script>
+<title>How it's made: Viva Machine</title>
+<meta name="description" content="How a wooden examiner works out what you believe: every possible student kept in view, one question at a time. What was checked, what we chose and what it cost.">
+<meta name="theme-color" content="#2f54bd">
+<meta property="og:title" content="How it's made: Viva Machine">
+<meta property="og:description" content="How a wooden examiner works out what you believe: every possible student kept in view, one question at a time. What was checked, what we chose and what it cost.">
+<meta property="og:image" content="https://amogh-code.github.io/viva-machine/pictures/machine.jpg">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="made.css">
+<link rel="modulepreload" href="src/made.js"><link rel="modulepreload" href="src/site.js"><link rel="modulepreload" href="src/exam.js"><link rel="modulepreload" href="src/mind.js"><link rel="modulepreload" href="src/curtain.js">
+</head>
+<body class="made">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs id="defs"></defs></svg>
+<header id="string">
+  <a class="home" href="./">Viva Machine</a>
+  <nav id="tags" aria-label="Pages">
+    <a href="product.html">Product</a>
+    <a href="about.html">About</a>
+    <a href="made.html" aria-current="page">How it's made</a>
+    <a class="in" href="play.html">Start</a>
+  </nav>
+</header>
+<main>
+  <section id="beads">
+    <div>
+      <h1>You are one of 1,024 students. She finds out which.</h1>
+      <p>Five cords hold up one machine. In your head each can be right, backwards, cut or missing. Every bead is one way to be you.</p>
+      <button class="chip main" id="ask" type="button" data-touch disabled>Ask a made-up student</button>
+      <div class="talk" aria-live="polite"><p class="q" id="q"></p><p class="a" id="a"></p></div>
+      <p class="small" id="clock" aria-live="off"></p>
+    </div>
+    <div class="pic door"><canvas id="curtain" aria-hidden="true"></canvas><svg id="doll" viewBox="0 0 420 600" aria-hidden="true"></svg><p class="count" aria-live="polite"><b id="count">1,024</b></p></div>
+  </section>
+
+  <section id="logic" class="full">
+    <h2>Three cords are all the physics she knows.</h2>
+    <p>Turn a red wheel.</p>
+    <div id="cords"></div>
+  </section>
+
+  <section id="chain" class="full">
+    <h2>One answer turns five wheels.</h2>
+    <ol>
+    <li><a href="#read"><svg viewBox="-54 -54 108 108" data-i="sun" aria-hidden="true"></svg><b>You answer</b></a></li>
+    <li><a href="#read"><svg viewBox="-54 -54 108 108" data-i="dry" aria-hidden="true"></svg><b>She hears which way</b></a></li>
+    <li><a href="#beads"><svg viewBox="-54 -54 108 108" data-i="wind" aria-hidden="true"></svg><b>Beads fall</b></a></li>
+    <li><a href="#next"><svg viewBox="-54 -54 108 108" data-i="spread" aria-hidden="true"></svg><b>She picks a question</b></a></li>
+    <li><a href="#run"><svg viewBox="-54 -54 108 108" data-i="damp" aria-hidden="true"></svg><b>Your idea runs</b></a></li>
+    </ol>
+  </section>
+
+  <section id="read">
+    <div class="pic"><div id="said-as" aria-hidden="true"></div><svg id="way" viewBox="-100 -100 200 200" aria-hidden="true"></svg><p id="got" aria-live="polite"></p></div>
+    <div>
+      <h2>She listens for which way.</h2>
+      <p>If the sun gets hotter, how fast will the clothes dry? Nine scripts become one alphabet of sounds, then a word list says faster or slower.</p>
+      <div class="picks" id="eg"></div>
+      <form id="try"><input id="said" aria-label="Your answer" autocomplete="off" autocapitalize="off" enterkeyhint="go" placeholder="Type your own"><button class="chip main" type="submit" data-touch>Read it</button></form>
+    </div>
+  </section>
+
+  <section id="voice">
+    <div>
+      <h2>Your voice stays with you.</h2>
+      <p>If you press Speak, a small listener writes your words down inside the browser. Nothing is sent anywhere. That cord is cut.</p>
+    </div>
+    <div class="pic"><svg id="path" viewBox="0 0 640 400" role="img" aria-label="Your voice goes into a listener on your device and comes out as words. No cord leads out to a server."></svg></div>
+  </section>
+
+  <section id="next">
+    <div class="pic"><ol id="bars" aria-label="What each question is worth"></ol></div>
+    <div>
+      <h2>She asks what will drop the most beads.</h2>
+      <p>Each bar is a question she could ask now. The longest goes next, and every answer changes the bars.</p>
+      <button class="chip main" id="again" type="button" data-touch disabled>Answer the longest</button>
+      <p class="small">The method is Bayes’ rule over every student, at three levels of carefulness, and the question with the most expected information.</p>
+    </div>
+  </section>
+
+  <section id="run">
+    <div class="pic"><svg id="idea" viewBox="-30 -20 376 432"></svg></div>
+    <div>
+      <h2>A wrong idea gets switched on.</h2>
+      <p>Say damp air dries clothes faster, and she strings it that way. Then she asks: is that what you have seen?</p>
+      <div class="picks"><button class="chip" type="button" data-v="1" aria-pressed="true" data-touch>The wrong idea</button><button class="chip" type="button" data-v="-1" aria-pressed="false" data-touch>The world</button></div>
+      <p class="small">Indian logicians called the move <i>tarka</i>: grant the idea, follow it, see where it lands.</p>
+    </div>
+  </section>
+
+  <section id="box" class="full">
+    <h2>What is in the box</h2>
+    <ul>
+      <li><b>6</b><span>machines, 31 cords in all</span></li><li><b>11</b><span>languages, 10 scripts</span></li><li><b>2,552</b><span>lines she can say, made by a computer voice</span></li><li><b>1</b><span>small speech model, only if you press Speak</span></li><li><b>0</b><span>language models, servers or accounts</span></li>
+    </ul>
+  </section>
+
+  <section id="proof" class="full">
+    <h2>What has been checked</h2>
+    <div class="cards">
+      <div><b>90.5%</b><p>of a made-up student’s cords known after ten questions</p><div class="bar"><i style="--w:.905"></i><span>her way, 90.5</span></div><div class="bar dim"><i style="--w:.867"></i><span>fixed order, 86.7</span></div><div class="bar dim"><i style="--w:.818"></i><span>random, 81.8</span></div></div>
+      <div><b>99.7%</b><p>of wrong ideas found in 240 made-up exams</p><div class="bar"><i style="--w:.997"></i><span>wrong ideas found, 99.7</span></div><div class="bar red"><i style="--w:.107"></i><span>right ideas doubted, 10.7</span></div></div>
+      <div><b>89 of 102</b><p>everyday typed answers understood on the first try. The other 13 were then fixed, so expect new misses.</p></div>
+      <div><b>724 of 737</b><p>answers understood when a computer voice spoke them, in eleven languages. Punjabi was weakest, 58 of 67.</p></div>
+    </div>
+    <p class="not">Not checked: real students, native speakers, noisy rooms. On ten clean recordings a language, the listener got 6 to 16 letters in a hundred wrong.</p>
+  </section>
+
+  <section id="cost" class="full">
+    <h2><span>What we chose</span><span>What it cost</span></h2>
+    <ul>
+      <li><p>No language model. The examiner is counting and rules.</p><p>Six machines, not the whole world.</p></li>
+      <li><p>Every possible student stays in view.</p><p>Machines stay small. Five cords make 1,024 students. Ten would make a million.</p></li>
+      <li><p>Wheels that know more and less.</p><p>Never how much. No degrees, no litres.</p></li>
+      <li><p>Her voice made ahead of time.</p><p>33 MB of clips, and she can only say lines we wrote.</p></li>
+      <li><p>The listening runs on your device.</p><p>A 70 MB download, once, if you press Speak.</p></li>
+      <li><p>Every shaky answer gets a second look.</p><p>She also doubted 10.7% of the ideas that were right.</p></li>
+    </ul>
+  </section>
+
+  <section id="from" class="full">
+    <details>
+      <summary><span class="chip">Where it comes from</span></summary>
+      <ul class="src">
+        <li><a href="https://apps.dtic.mil/sti/tr/pdf/ADA097939.pdf">Collins and Stevens, 1981</a> How good teachers question: counterexamples, and running a wrong idea to its end.</li>
+        <li><a href="https://en.wikipedia.org/wiki/Nyaya">Nyāya logic</a> Claim, reason, everyday example, application, conclusion.</li>
+        <li><a href="https://www.qrg.northwestern.edu/papers/Files/qr-workshops/QR03/pdfs/QR03Goddijn.pdf">Goddijn, Bouwer and Bredeweg, 2003</a> Making questions out of a model of cause and effect.</li>
+        <li><a href="https://www.eduhk.hk/apfslt/v16_issue2/kiray/page4.htm">Floating</a> and <a href="https://core.ac.uk/download/288903174.pdf">sound</a> Wrong ideas that real students hold, two of which she listens for.</li>
+        <li><a href="https://huggingface.co/udgamlabs/Shruti-ONNX">Shruti</a> The small speech model that listens. <a href="https://huggingface.co/datasets/google/fleurs">FLEURS</a> The real recordings it was tried on. None are on this site.</li>
+        <li><a href="https://github.com/AI4Bharat/Indic-TTS">AI4Bharat Indic-TTS</a> Her voice. It is a computer’s, not a person’s.</li>
+        <li><a href="https://github.com/EkType/Baloo2">Baloo 2</a> The letters.</li>
+        <li><a href="https://github.com/amogh-code/viva-machine">The code</a> Plain JavaScript, with the tests that made the numbers above.</li>
+        <li>The machines, the lines in ten Indian languages and the word lists were written by a computer for this project. Native speakers have not checked them.</li>
+      </ul>
+    </details>
+  </section>
+
+  <section id="last">
+    <h2>You know it. Can you say why?</h2>
+    <a class="chip main go" href="play.html" data-touch>Start</a>
+  </section>
+</main>
+<div class="thumb"><a class="chip main go" href="play.html" data-touch>Start</a><button id="menu" type="button" aria-expanded="false" aria-controls="tags" aria-label="Pages"><svg viewBox="-34 -34 68 68" aria-hidden="true"><g class="turn"><circle r="31" fill="#c5162e" stroke="#18205a" stroke-width="4"/><circle r="26" fill="none" stroke="#f6bd12" stroke-width="3" stroke-dasharray="1 9.200" stroke-linecap="round"/><circle cy="-30" r="5" fill="#f4efdf" stroke="#18205a" stroke-width="2.500"/></g><circle r="19" fill="#fff4d6" stroke="#18205a" stroke-width="3"/><path d="M-9-6.500H9M-9 0H9M-9 6.500H9" stroke="#18205a" stroke-width="3.600" stroke-linecap="round"/></svg></button></div>
+<noscript><p class="nojs">The pictures on this page need JavaScript. The words do not.</p></noscript>
+<script type="module" src="src/made.js"></script>
+<script src="https://amogh-code.github.io/signature.js" data-ink="light" defer></script>
+</body>
+</html>
